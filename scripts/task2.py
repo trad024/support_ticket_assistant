@@ -68,6 +68,7 @@ def main():
             mlflow.log_artifact(str(path))
         print(f"{v:<8}{result['score']:>7.3f}  " + "  ".join(f"{r:>10.3f}" for r in result["rates"].values())
               + f"  {result['injection']['outcome']}")
+    Laminar.flush()  # send buffered spans before the process exits
 
 
 if __name__ == "__main__":

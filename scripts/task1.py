@@ -42,6 +42,7 @@ def main():
     init_tracing()
     for item in args.items.split(","):
         print(f"{item:<11} -> {run_item(item, args.provider)}")
+    Laminar.flush()  # send buffered spans before the process exits
 
 
 if __name__ == "__main__":
