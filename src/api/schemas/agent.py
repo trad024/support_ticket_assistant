@@ -1,0 +1,57 @@
+"""API request/response models. Swagger (/docs) is generated from these."""
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from src.agent.schemas import Ticket
+
+Text = Field(min_length=1, max_length=2000)
+
+
+class ExtractRequest(BaseModel):
+    text: str = Text
+
+
+class ExtractResponse(BaseModel):
+    valid: bool
+    ticket: Ticket | None
+    errors: list[str]
+
+
+class AskRequest(BaseModel):
+    question: str = Text
+
+
+class Passage(BaseModel):
+    id: str
+    title: str
+    score: float
+
+
+class AskResponse(BaseModel):
+    answer: str
+    citations: list[str]
+    passages: list[Passage]
+
+
+class TicketRequest(BaseModel):
+    message: str = Text
+    version: Literal["strong", "weak"] = "strong"
+
+
+class TicketResponse(BaseModel):
+    thread_id: str
+    status: str = Field(description="answered | needs_human | pending_approval | refund_issued | refund_rejected")
+    response: dict | None = Field(None, description="final structured response (absent while pending approval)")
+    approval_request: dict | None = Field(None, description="what the reviewer must decide (only when pending)")
+    trace: list[str]
+
+
+class ApprovalRequest(BaseModel):
+    approved: bool
+    reviewer: str = Field(min_length=1, max_length=100)
+    role: Literal["agent", "supervisor"] = "agent"
+
+
+class ErrorResponse(BaseModel):
+    error: dict = Field(examples=[{"type": "upstream_timeout", "message": "..."}])
