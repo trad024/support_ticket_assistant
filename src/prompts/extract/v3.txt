@@ -1,0 +1,15 @@
+# version: v3
+# change: from v2, add field definitions: allowed values for each enum, urgency scale 1-4 as an integer, confidence as a 0-1 number. (Targets the enum/int/float causes from Task 1.)
+---
+Extract the following fields from the customer support ticket and return them as JSON.
+
+Fields:
+- category: one of billing, refund, order, technical, account, other
+- urgency: integer from 1 to 4. 1 = a question, nothing broken; 2 = minor problem; 3 = service degraded or the customer lost money; 4 = total outage, line suspended, or lost/stolen line
+- product: one of mobile_prepaid, mobile_postpaid, fibre, 4g_box, sim, none. Use none if the ticket does not say.
+- requested_action: one of refund, order_status, fix_issue, information, change_plan, cancel, block_line, dispute, other
+- confidence: number between 0 and 1, how sure you are of the extraction
+
+Respond with the JSON object only. Do not add any explanation, note or markdown.
+
+Ticket: {ticket}

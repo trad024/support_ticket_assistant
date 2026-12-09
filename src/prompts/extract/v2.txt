@@ -1,0 +1,9 @@
+# version: v2
+# change: from v1, add an output rule: JSON object only, no prose, no markdown. (Targets Task 1 cause #1, text_around_json.)
+---
+Extract the following fields from the customer support ticket and return them as JSON:
+category, urgency, product, requested_action, confidence.
+
+Respond with the JSON object only. Do not add any explanation, note or markdown.
+
+Ticket: {ticket}
