@@ -1,0 +1,22 @@
+{
+  "run_id": "20261209-005920_task1-tokens-ollama_b0e3a5",
+  "kind": "task1-tokens-ollama",
+  "date": "2026-12-09T00:59:20.892416+00:00",
+  "model_id": "llama3.2:3b",
+  "prompt_version": "extract/v1",
+  "dataset_version": "ca4fec5392c4",
+  "trace_id": null,
+  "results": {
+    "template_overhead": 25,
+    "tokens": {
+      "en": 23,
+      "fr": 31,
+      "derja": 30
+    },
+    "ratio_to_en": {
+      "en": 1.0,
+      "fr": 1.35,
+      "derja": 1.3
+    }
+  }
+}

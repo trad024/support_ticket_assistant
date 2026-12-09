@@ -1,0 +1,46 @@
+{
+  "run_id": "20261209-010010_task1-context-ollama_063614",
+  "kind": "task1-context-ollama",
+  "date": "2026-12-09T01:00:10.621644+00:00",
+  "model_id": "llama3.2:3b",
+  "prompt_version": "extract/v1",
+  "dataset_version": "ca4fec5392c4",
+  "trace_id": null,
+  "results": {
+    "steps": [
+      {
+        "copies": 1,
+        "chars": 3954,
+        "ok": true,
+        "input_tokens": 964
+      },
+      {
+        "copies": 2,
+        "chars": 7860,
+        "ok": true,
+        "input_tokens": 1893
+      },
+      {
+        "copies": 4,
+        "chars": 15672,
+        "ok": true,
+        "input_tokens": 3751
+      },
+      {
+        "copies": 8,
+        "chars": 31296,
+        "ok": true,
+        "input_tokens": 2050
+      },
+      {
+        "copies": 16,
+        "chars": 62544,
+        "ok": true,
+        "input_tokens": 2050
+      }
+    ],
+    "last_ok_tokens": 2050,
+    "failed": false,
+    "error": null
+  }
+}

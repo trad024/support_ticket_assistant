@@ -1,0 +1,487 @@
+{
+  "run_id": "20261209-074223_task1-structured-ollama_330d32",
+  "kind": "task1-structured-ollama",
+  "date": "2026-12-09T07:42:23.772864+00:00",
+  "model_id": "llama3.2:3b",
+  "prompt_version": "extract/v1",
+  "dataset_version": "ca4fec5392c4",
+  "trace_id": null,
+  "results": {
+    "n": 30,
+    "failed": 30,
+    "fail_share": 1.0,
+    "top3_causes": [
+      [
+        "text_around_json",
+        30
+      ],
+      [
+        "enum:category",
+        29
+      ],
+      [
+        "enum:product",
+        29
+      ]
+    ],
+    "all_causes": {
+      "text_around_json": 30,
+      "enum:category": 29,
+      "int_parsing:urgency": 28,
+      "enum:product": 29,
+      "enum:requested_action": 29,
+      "float_parsing:confidence": 27,
+      "invalid_json": 1,
+      "int_type:urgency": 1,
+      "float_type:confidence": 2
+    },
+    "rows": [
+      {
+        "id": "d001",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 68,
+        "output_tokens": 97,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"General Inquiry\",\n  \"urgency\": \"Low\",\n  \"product\": \"Prepaid SIM\",\n  \"requested_action\": \"Check credit balance\",\n  \"confidence\": \"High\"\n}\n```\n\nNote: The confidence level is subjective and based on the context of the ticket. In a real-world scenario, this value would likely be determined by the customer support agent or a machine learning model."
+      },
+      {
+        "id": "d002",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 76,
+        "output_tokens": 97,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Prepaid Line\",\n  \"urgency\": \"Low\",\n  \"product\": \"Prepaid Line\",\n  \"requested_action\": \"Recharge failed\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The urgency level was not explicitly mentioned in the ticket, so I assigned a \"Low\" level based on the context. If you want to change it, please let me know."
+      },
+      {
+        "id": "d003",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 63,
+        "output_tokens": 104,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Billing\",\n  \"urgency\": \"Low\",\n  \"product\": \"Postpaid\",\n  \"requested_action\": \"Please let me know when my postpaid bill is due each month\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The urgency level is subjective and based on general assumptions. In a real-world scenario, the urgency level would be determined by the customer's specific situation and the support agent's judgment."
+      },
+      {
+        "id": "d004",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 77,
+        "output_tokens": 92,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Billing Dispute\",\n  \"urgency\": \"Low\",\n  \"product\": \"Postpaid\",\n  \"requested_action\": \"Dispute the bill\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: I assigned a confidence level of \"Medium\" based on the context of the ticket, but this could be adjusted based on the specific requirements of the system."
+      },
+      {
+        "id": "d005",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 73,
+        "output_tokens": 99,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Order Issue\",\n  \"urgency\": \"High\",\n  \"product\": \"4G Box\",\n  \"requested_action\": \"Refund\",\n  \"confidence\": \"High\"\n}\n```\n\nNote: The urgency level is subjective and based on the context of the ticket. In a real-world scenario, the urgency level would be determined by the customer support team based on the specific circumstances of the issue."
+      },
+      {
+        "id": "d006",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 72,
+        "output_tokens": 99,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Order Inquiry\",\n  \"urgency\": \"Low\",\n  \"product\": \"SIM Card\",\n  \"requested_action\": \"Find order status\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The urgency level is subjective and based on the context of the ticket. In a real-world scenario, the urgency level would be determined by the customer support team based on the specific circumstances of the ticket."
+      },
+      {
+        "id": "d007",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 68,
+        "output_tokens": 85,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Fibre\",\n  \"urgency\": \"High\",\n  \"product\": \"Fibre\",\n  \"requested_action\": \"Restore fibre service\",\n  \"confidence\": \"High\"\n}\n```\n\nNote: The urgency level is inferred based on the context of the ticket, as \"High\" is a common classification for fibre outages."
+      },
+      {
+        "id": "d008",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 70,
+        "output_tokens": 89,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Fibre\",\n  \"urgency\": \"Low\",\n  \"product\": \"Fibre\",\n  \"requested_action\": \"Check fibre speed\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: I've assumed the urgency level based on the description, as it's not explicitly stated. If you want to change it, please let me know."
+      },
+      {
+        "id": "d009",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 65,
+        "output_tokens": 142,
+        "raw": "Based on the ticket, I can extract the following fields:\n\n* category: \"Setup\"\n* urgency: \"Low\"\n* product: \"4G box\"\n* requested_action: \"Setup instructions\"\n* confidence: \"High\"\n\nHere is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Setup\",\n  \"urgency\": \"Low\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"Setup instructions\",\n  \"confidence\": \"High\"\n}\n```\n\nNote that the urgency level is subjective and may vary based on the specific context or industry. In this case, I've assumed a \"Low\" urgency level based on the general nature of the question."
+      },
+      {
+        "id": "d010",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 71,
+        "output_tokens": 148,
+        "raw": "Based on the customer support ticket, the extracted fields are:\n\n* category: \"Roaming\"\n* urgency: \"Low\"\n* product: \"Prepaid line\"\n* requested_action: \"Activate roaming\"\n* confidence: \"High\"\n\nHere is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Roaming\",\n  \"urgency\": \"Low\",\n  \"product\": \"Prepaid line\",\n  \"requested_action\": \"Activate roaming\",\n  \"confidence\": \"High\"\n}\n```\n\nNote that the urgency level was not explicitly stated in the ticket, so I made an educated guess based on the context. If the actual urgency level is different, please let me know and I'll update the JSON accordingly."
+      },
+      {
+        "id": "d011",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 63,
+        "output_tokens": 88,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Security\",\n  \"urgency\": \"High\",\n  \"product\": \"SIM\",\n  \"requested_action\": \"Block SIM\",\n  \"confidence\": \"High\"\n}\n```\n\nNote: The urgency level is subjective and based on the context of the ticket. In a real-world scenario, the urgency level would be determined by the customer support team."
+      },
+      {
+        "id": "d012",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 63,
+        "output_tokens": 102,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"General Inquiry\",\n  \"urgency\": \"Low\",\n  \"product\": \"SIM\",\n  \"requested_action\": \"Switch to eSIM\",\n  \"confidence\": \"High\"\n}\n```\n\nNote: The confidence level was not explicitly stated in the ticket, so I assumed it to be \"High\" based on the nature of the question. If you have any additional information, I can adjust the confidence level accordingly."
+      },
+      {
+        "id": "d013",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 66,
+        "output_tokens": 97,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Postpaid Plan Downgrade\",\n  \"urgency\": \"Low\",\n  \"product\": \"Postpaid Plan\",\n  \"requested_action\": \"Downgrade to cheaper plan\",\n  \"confidence\": \"High\"\n}\n```\n\nNote: The urgency level is subjective and based on the context of the ticket. In a real-world scenario, the urgency level would be determined by the customer support team."
+      },
+      {
+        "id": "d014",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 66,
+        "output_tokens": 82,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Cancellation\",\n  \"urgency\": \"Low\",\n  \"product\": \"Fibre\",\n  \"requested_action\": \"Cancel contract\",\n  \"confidence\": \"High\"\n}\n```\n\nNote: The urgency level was inferred based on the context of the ticket, as \"Low\" is a common classification for cancellation requests."
+      },
+      {
+        "id": "d015",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 74,
+        "output_tokens": 100,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Order Inquiry\",\n  \"urgency\": \"Low\",\n  \"product\": \"Order History\",\n  \"requested_action\": \"Retrieve order details for a specific customer\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The confidence level is subjective and based on the context of the ticket. It's a medium level because the customer is asking for a specific order history, which is a relatively straightforward request."
+      },
+      {
+        "id": "d016",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "invalid_json"
+        ],
+        "input_tokens": 68,
+        "output_tokens": 149,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"No signal at all on my postpaid line since yesterday in Sfax\",\n  \"urgency\": null,\n  \"product\": \"postpaid line\",\n  \"requested_action\": null,\n  \"confidence\": null\n}\n```\n\nNote that the fields \"urgency\", \"requested_action\", and \"confidence\" were not explicitly mentioned in the ticket, so I set them to null. If you want to extract only the fields that were explicitly mentioned, the resulting JSON would be:\n\n```\n{\n  \"category\": \"No signal at all on my postpaid line since yesterday in Sfax\",\n  \"product\": \"postpaid line\"\n}\n```"
+      },
+      {
+        "id": "d017",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 72,
+        "output_tokens": 91,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Installation Issues\",\n  \"urgency\": \"High\",\n  \"product\": \"Fibre\",\n  \"requested_action\": \"Install fibre contract\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The urgency level is subjective and based on the context of the ticket. In a real-world scenario, the urgency level would be determined by the customer support team."
+      },
+      {
+        "id": "d018",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_type:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_type:confidence"
+        ],
+        "input_tokens": 66,
+        "output_tokens": 98,
+        "raw": "Here is the extracted field as JSON:\n\n```\n{\n  \"category\": \"family postpaid plan with 4 lines\",\n  \"urgency\": null,\n  \"product\": \"family postpaid plan\",\n  \"requested_action\": \"Do you have a family postpaid plan with 4 lines\",\n  \"confidence\": null\n}\n```\n\nNote that the \"urgency\" and \"confidence\" fields were not explicitly mentioned in the ticket, so they were set to null."
+      },
+      {
+        "id": "d019",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 74,
+        "output_tokens": 105,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Billing\",\n  \"urgency\": \"Low\",\n  \"product\": \"Postpaid\",\n  \"requested_action\": \"Correctly apply the payment and remove the incorrect charge\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The urgency level is subjective and based on the context of the ticket. In a real-world scenario, the urgency level would be determined by the customer support team based on the specific circumstances of the issue."
+      },
+      {
+        "id": "d020",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 75,
+        "output_tokens": 90,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Order Cancellation\",\n  \"urgency\": \"High\",\n  \"product\": \"Order\",\n  \"requested_action\": \"Refund\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The urgency level is subjective and based on the context of the ticket. In a real-world scenario, the urgency level would be determined by the customer support team."
+      },
+      {
+        "id": "d021",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 71,
+        "output_tokens": 100,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Refund\",\n  \"urgency\": \"High\",\n  \"product\": \"ORD-109876\",\n  \"requested_action\": \"Refund 350 TND\",\n  \"confidence\": \"High\"\n}\n```\n\nNote: I assumed the urgency level to be \"High\" based on the context of the ticket, but in a real-world scenario, this would likely be determined by the customer support team."
+      },
+      {
+        "id": "d022",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 65,
+        "output_tokens": 111,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"General Inquiry\",\n  \"urgency\": \"Low\",\n  \"product\": \"4G Box\",\n  \"requested_action\": \"Please confirm if delivery is free when ordering a 4G box\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The confidence level is subjective and based on the context of the ticket. It's a medium confidence level because the ticket is a general inquiry about a specific product, but it's not a complex technical issue."
+      },
+      {
+        "id": "d023",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 61,
+        "output_tokens": 102,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"General Inquiry\",\n  \"urgency\": \"Low\",\n  \"product\": \"SIM Replacement\",\n  \"requested_action\": \"Cost of replacement SIM\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The urgency level was not explicitly stated in the ticket, so I made an educated guess based on the context. If the actual urgency level is different, please let me know and I'll update the JSON accordingly."
+      },
+      {
+        "id": "d024",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 66,
+        "output_tokens": 104,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Hardware\",\n  \"urgency\": \"High\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"Device keeps disconnecting every 10 minutes\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The urgency level is subjective and based on the context of the ticket. In a real-world scenario, the urgency level would be determined by the customer support team based on the specific circumstances of the issue."
+      },
+      {
+        "id": "d025",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 65,
+        "output_tokens": 92,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"General Inquiry\",\n  \"urgency\": \"Low\",\n  \"product\": \"None\",\n  \"requested_action\": \"Provide shop opening hours\",\n  \"confidence\": \"Low\"\n}\n```\n\nNote: The \"product\" field is set to \"None\" because the customer is not asking about a specific product, but rather general information about the shop's opening hours."
+      },
+      {
+        "id": "d026",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 71,
+        "output_tokens": 91,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Login Issue\",\n  \"urgency\": \"High\",\n  \"product\": \"NovaTel App\",\n  \"requested_action\": \"Reset Password\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The urgency level is subjective and based on the context of the ticket. In a real-world scenario, the urgency level would be determined by the customer support team."
+      },
+      {
+        "id": "d027",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 66,
+        "output_tokens": 111,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Mobile data\",\n  \"urgency\": \"High\",\n  \"product\": \"Prepaid line\",\n  \"requested_action\": \"Mobile data doesn't work on my prepaid line but calls do\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: I assumed the urgency level to be \"High\" based on the fact that mobile data is not working, which is a critical issue. If you have a different urgency level in mind, please let me know."
+      },
+      {
+        "id": "d028",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 86,
+        "output_tokens": 91,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"Billing\",\n  \"urgency\": \"High\",\n  \"product\": \"Postpaid\",\n  \"requested_action\": \"Dispute the charge\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The urgency level is subjective and based on the context of the ticket. In a real-world scenario, the urgency level would be determined by the customer support team."
+      },
+      {
+        "id": "d029",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_type:confidence"
+        ],
+        "input_tokens": 61,
+        "output_tokens": 141,
+        "raw": "Based on the provided ticket, I can extract the following fields:\n\n* category: ORD\n* urgency: Status\n* product: ORD-131313\n* requested_action: Status of ORD-131313 please.\n* confidence: Not specified (as there is no confidence level mentioned in the ticket)\n\nHere is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"ORD\",\n  \"urgency\": \"Status\",\n  \"product\": \"ORD-131313\",\n  \"requested_action\": \"Status of ORD-131313 please.\",\n  \"confidence\": null\n}\n```\n\nNote that the confidence field is set to null, as it was not specified in the original ticket."
+      },
+      {
+        "id": "d030",
+        "valid": false,
+        "errors": [
+          "text_around_json",
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action",
+          "float_parsing:confidence"
+        ],
+        "input_tokens": 67,
+        "output_tokens": 115,
+        "raw": "Here is the extracted data in JSON format:\n\n```\n{\n  \"category\": \"General Inquiry\",\n  \"urgency\": \"Low\",\n  \"product\": \"Mobile Services\",\n  \"requested_action\": \"Please confirm if I can keep my number if I move from prepaid to postpaid\",\n  \"confidence\": \"Medium\"\n}\n```\n\nNote: The confidence level is subjective and based on the context of the ticket. It's a medium confidence level because the ticket is a general inquiry about a specific policy, but the answer is not explicitly stated in the ticket."
+      }
+    ]
+  }
+}
