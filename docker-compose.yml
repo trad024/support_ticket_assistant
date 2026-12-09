@@ -41,7 +41,12 @@ services:
 
   api:
     build: .
-    env_file: .env
+    env_file: .env                      # secrets; URLs in .env point to localhost for host runs
+    environment:                        # ...and are overridden here with docker hostnames
+      PG_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@tickets-db:5432/${POSTGRES_DB}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      OLLAMA_URL: http://ollama:11434
+      LMNR_BASE_URL: http://lmnr-app-server-1
     volumes: [./reports:/app/reports]   # run files land on the host
     ports: ["8080:8080"]                # 8000-8002 are taken by Laminar
     depends_on:
