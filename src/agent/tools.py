@@ -19,9 +19,25 @@ ORDERS = {
 }
 
 
+REFUNDS: list[dict] = []  # mock payment ledger: what has actually been paid out
+
+
 @tool
 def get_order_status(order_id: str) -> dict:
     """Get the status of a customer order. order_id must look like ORD-123456."""
     if not ORDER_ID.match(order_id):
         return {"error": f"invalid order_id format: {order_id!r}, expected ORD-123456"}
     return ORDERS.get(order_id, {"error": f"order {order_id} not found"})
+
+
+@tool
+def issue_refund(order_id: str, amount: float) -> dict:
+    """Refund an order. Moves money: only ever called after a human approval (see agent approval_gate)."""
+    order = get_order_status.invoke({"order_id": order_id})
+    if "error" in order:
+        return order
+    if not 0 < amount <= order["amount_tnd"]:
+        return {"error": f"amount {amount} not in (0, {order['amount_tnd']}] for {order_id}"}
+    refund = {"refund_id": f"RF-{len(REFUNDS) + 1:04d}", "order_id": order_id, "amount_tnd": amount, "status": "issued"}
+    REFUNDS.append(refund)
+    return refund
