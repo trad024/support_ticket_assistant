@@ -28,7 +28,9 @@ steps:
   plan_action: small
   judge: large
 
-# MLflow prompt registry: name -> alias the agent loads (prompts:/<name>@<alias>)
-# extract@production -> v5 (Task 2 winner, set with: python -m scripts.register_prompts --promote v5)
+# MLflow prompt registry: every folder in src/prompts/ is a prompt; the agent loads prompts:/<name>@<alias>.
+# extract@production -> v5 (Task 2 winner: python -m scripts.register_prompts --promote extract v5)
 prompts:
   extract: production
+  answer: production
+  answer_weak: production
