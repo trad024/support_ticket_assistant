@@ -27,8 +27,23 @@ docker compose exec ollama ollama pull llama3.2:1b    # repeat for every ollama 
 Run a script or the tests inside the api image:
 
 ```bash
-docker compose run --rm api python -m pytest
+docker compose run --rm --no-deps api python -m pytest      # all tests, offline (fake LLM)
+docker compose run --rm api python -m scripts.ingest_faq    # once: embed the FAQ into pgvector
+docker compose run --rm api python -m scripts.run_agent strong   # Task 3 "run-strong" (asks you to approve refunds)
+docker compose run --rm api python -m scripts.run_agent weak     # Task 3 "run-weak"
+docker compose run --rm api python -m scripts.task1 --provider groq
+docker compose run --rm api python -m scripts.task2 --provider groq
 ```
+
+## API (http://localhost:8080/docs)
+
+| Method | Path | Does |
+|---|---|---|
+| GET | `/health` | postgres, mlflow, ollama status |
+| POST | `/extract` | ticket text → validated `Ticket` |
+| POST | `/ask` | FAQ answer with citations, or `not in FAQ` |
+| POST | `/tickets` | full agent (`version: strong\|weak`); refunds return `pending_approval` + `thread_id` |
+| POST | `/approvals/{thread_id}` | human decision `{approved, reviewer, role}`; idempotent, never pays twice |
 
 ## Ground rules
 
