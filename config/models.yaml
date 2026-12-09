@@ -7,10 +7,11 @@ providers:
   groq:
     price_source: https://console.groq.com/docs/models
     price_checked: "2026-12-09"
+    # Only models this API key can use (GET /openai/v1/models). llama-3.1-8b-instant is enterprise-only: 404 for us.
     tiers:
-      small:  { model_id: llama-3.1-8b-instant, usd_per_1m_in: null, usd_per_1m_out: null }  # "Contact sales": no public price
-      medium: { model_id: openai/gpt-oss-20b,   usd_per_1m_in: 0.17, usd_per_1m_out: 0.36 }
-      large:  { model_id: openai/gpt-oss-120b,  usd_per_1m_in: 0.33, usd_per_1m_out: 0.71 }
+      small:  { model_id: openai/gpt-oss-20b,  usd_per_1m_in: 0.17, usd_per_1m_out: 0.36 }
+      medium: { model_id: openai/gpt-oss-120b, usd_per_1m_in: 0.33, usd_per_1m_out: 0.71 }
+      large:  { model_id: qwen/qwen3.8-27b,    usd_per_1m_in: 0.80, usd_per_1m_out: 4.00 }  # PREVIEW model: may be retired
 
   ollama:  # local, $0. Sized for a 4 GB GPU (GTX 1650). Fill each digest from `ollama list` after pulling.
     tiers:

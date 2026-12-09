@@ -116,7 +116,7 @@ def tool_calling(provider: str) -> dict:
 
 
 # 6. Cost -------------------------------------------------------------------
-def cost(provider: str = "groq", tiers: tuple[str, ...] = ("medium", "large"), n_sample: int = 10,
+def cost(provider: str = "groq", tiers: tuple[str, ...] = ("small", "medium"), n_sample: int = 10,
          n_tickets: int = 1000) -> dict:
     """Measure avg tokens of the extraction step per model, then price 1,000 tickets with the pinned prices."""
     _, template = load_prompt("extract", "v1")
