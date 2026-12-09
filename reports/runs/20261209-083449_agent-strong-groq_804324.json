@@ -1,0 +1,60 @@
+{
+  "run_id": "20261209-083449_agent-strong-groq_804324",
+  "kind": "agent-strong-groq",
+  "date": "2026-12-09T08:34:49.137930+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "extract@production=v5",
+  "dataset_version": "4462aebb7cb2",
+  "trace_id": "d6211652-b98b-344a-8686-079c68d31fed",
+  "results": {
+    "message": "I paid 45 TND twice for order ORD-170321. Please refund one payment.",
+    "trace": [
+      "start: version=strong",
+      "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'refund', 'urgency': 3, 'product': 'none', 'requested_action': 'refund', 'confidence': 0.97}",
+      "retrieve: [('faq-05', 0.7215), ('faq-01', 0.627), ('faq-11', 0.5942)]",
+      "answer: cited ['faq-05']",
+      "plan_action: get_order_status(ORD-170321); refund {'order_id': 'ORD-170321', 'amount': 45.0} -> approval_gate",
+      "approval_gate: decision={'approved': True, 'reviewer': 'amina', 'role': 'agent'} -> approved; issue_refund -> {'refund_id': 'RF-0001', 'order_id': 'ORD-170321', 'amount_tnd': 45.0, 'status': 'issued'}",
+      "finish: status=refund_issued"
+    ],
+    "response": {
+      "version": "strong",
+      "status": "refund_issued",
+      "ticket": {
+        "category": "refund",
+        "urgency": 3,
+        "product": "none",
+        "requested_action": "refund",
+        "confidence": 0.97
+      },
+      "answer": "We can refund the duplicate 45 TND charge; please request the refund within 14 days and provide the order ID ORD-170321. The refund will be returned to the original payment method after approval. (Refunds above 200 TND need supervisor approval, but this amount is below that threshold.)",
+      "citations": [
+        "faq-05"
+      ],
+      "order_status": {
+        "item": "SIM pack",
+        "amount_tnd": 45.0,
+        "status": "delivered",
+        "paid_twice": true
+      },
+      "refund": {
+        "request": {
+          "order_id": "ORD-170321",
+          "amount": 45.0
+        },
+        "approval": {
+          "approved": true,
+          "reviewer": "amina",
+          "role": "agent",
+          "reason": "approved"
+        },
+        "result": {
+          "refund_id": "RF-0001",
+          "order_id": "ORD-170321",
+          "amount_tnd": 45.0,
+          "status": "issued"
+        }
+      }
+    }
+  }
+}

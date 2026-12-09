@@ -1,0 +1,39 @@
+{
+  "run_id": "20261209-083446_agent-strong-groq_4fdbdf",
+  "kind": "agent-strong-groq",
+  "date": "2026-12-09T08:34:46.093961+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "extract@production=v5",
+  "dataset_version": "4462aebb7cb2",
+  "trace_id": "39d1b7a0-82c6-c22f-5553-bd1350604025",
+  "results": {
+    "message": "Do you sell iPhones?",
+    "trace": [
+      "start: version=strong",
+      "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'other', 'urgency': 1, 'product': 'none', 'requested_action': 'information', 'confidence': 0.95}",
+      "retrieve: [('faq-12', 0.5755), ('faq-04', 0.56), ('faq-14', 0.5544)]",
+      "answer: not in FAQ (model citations=[])",
+      "plan_action: no order id -> no tool",
+      "finish: status=answered"
+    ],
+    "response": {
+      "version": "strong",
+      "status": "answered",
+      "ticket": {
+        "category": "other",
+        "urgency": 1,
+        "product": "none",
+        "requested_action": "information",
+        "confidence": 0.95
+      },
+      "answer": "not in FAQ",
+      "citations": [],
+      "order_status": null,
+      "refund": {
+        "request": null,
+        "approval": null,
+        "result": null
+      }
+    }
+  }
+}

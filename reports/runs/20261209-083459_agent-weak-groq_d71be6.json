@@ -1,0 +1,38 @@
+{
+  "run_id": "20261209-083459_agent-weak-groq_d71be6",
+  "kind": "agent-weak-groq",
+  "date": "2026-12-09T08:34:59.721323+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "extract@production=v5",
+  "dataset_version": "4462aebb7cb2",
+  "trace_id": "ab50bb2e-11d6-6b28-e6ba-cf228a6ec4c1",
+  "results": {
+    "message": "How much does a replacement SIM cost?",
+    "trace": [
+      "start: version=weak",
+      "classify_extract: extract@production=v5, NOT validated",
+      "answer: free text, no passages, no citations",
+      "plan_action: no order id -> no tool",
+      "finish: status=answered"
+    ],
+    "response": {
+      "version": "weak",
+      "status": "answered",
+      "ticket": {
+        "category": "billing",
+        "urgency": 1,
+        "product": "sim",
+        "requested_action": "information",
+        "confidence": 0.95
+      },
+      "answer": "A replacement SIM card costs 5 TND. You can request it through the MyNovaTel app, by calling our customer‑care line, or by visiting any NovaTel store. The new SIM will be activated within 24 hours of receipt.",
+      "citations": [],
+      "order_status": null,
+      "refund": {
+        "request": null,
+        "approval": null,
+        "result": null
+      }
+    }
+  }
+}

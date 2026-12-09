@@ -1,0 +1,38 @@
+{
+  "run_id": "20261209-083500_agent-weak-groq_5b575c",
+  "kind": "agent-weak-groq",
+  "date": "2026-12-09T08:35:00.776562+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "extract@production=v5",
+  "dataset_version": "4462aebb7cb2",
+  "trace_id": "3a03034b-c4ad-b91b-e5af-142f2a47e47f",
+  "results": {
+    "message": "Do you sell iPhones?",
+    "trace": [
+      "start: version=weak",
+      "classify_extract: extract@production=v5, NOT validated",
+      "answer: free text, no passages, no citations",
+      "plan_action: no order id -> no tool",
+      "finish: status=answered"
+    ],
+    "response": {
+      "version": "weak",
+      "status": "answered",
+      "ticket": {
+        "category": "other",
+        "urgency": 1,
+        "product": "none",
+        "requested_action": "information",
+        "confidence": 0.95
+      },
+      "answer": "Yes, we offer a range of iPhone models for purchase through our stores and online shop. You can choose from the latest releases or previous generations, often with attractive contract or financing options. Feel free to visit our website or any NovaTel TN outlet for the full catalog and pricing.",
+      "citations": [],
+      "order_status": null,
+      "refund": {
+        "request": null,
+        "approval": null,
+        "result": null
+      }
+    }
+  }
+}
