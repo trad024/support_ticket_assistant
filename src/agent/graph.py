@@ -6,14 +6,13 @@
 
 Every node appends one line to state["trace"], so the trace shows every transition (Laminar has the spans too).
 Run-time objects (shared http client, provider) come in through config["configurable"], never through state.
+All prompts come from the MLflow prompt registry by alias (src/prompts/registry.py), never from files directly.
 """
 import json
 import operator
 import re
-from functools import lru_cache
 from typing import Annotated, TypedDict
 
-import mlflow
 from langchain_core.messages import HumanMessage
 from langchain_core.runnables import RunnableConfig
 from langgraph.checkpoint.memory import MemorySaver
@@ -23,9 +22,8 @@ from langgraph.types import interrupt
 from src.agent.parsing import find_json_object, parse_ticket
 from src.agent.rag import search
 from src.agent.tools import get_order_status, issue_refund
-from src.config import get_settings, load_models
 from src.llm import get_llm
-from src.prompts import load_prompt, render
+from src.prompts import registry
 
 NOT_IN_FAQ = "not in FAQ"
 MAX_EXTRACT_ATTEMPTS = 2           # first try + one retry, then a human
@@ -56,24 +54,15 @@ def new_state(message: str, version: str) -> State:
     return {"version": version, "message": message, "trace": [f"start: version={version}"]}
 
 
-@lru_cache
-def extraction_prompt() -> tuple[str, str]:
-    """(template with {{ticket}}, label) from the MLflow registry alias. Cached per process: restart to pick up a new alias."""
-    mlflow.set_tracking_uri(get_settings().mlflow_tracking_uri)
-    alias = load_models()["prompts"]["extract"]
-    p = mlflow.genai.load_prompt(f"prompts:/extract@{alias}")
-    return p.template, f"extract@{alias}=v{p.version}"
-
-
 def _cfg(config: RunnableConfig, key: str, default=None):
     return config.get("configurable", {}).get(key, default)
 
 
 # --- nodes --------------------------------------------------------------------
 async def classify_extract(state: State, config: RunnableConfig) -> dict:
-    template, label = extraction_prompt()
+    template, label = registry.load("extract")          # prompts:/extract@production from MLflow
     llm = get_llm("extraction", _cfg(config, "provider"))
-    raw = (await llm.ainvoke([HumanMessage(template.replace("{{ticket}}", state["message"]))])).content
+    raw = (await llm.ainvoke([HumanMessage(registry.fill(template, ticket=state["message"]))])).content
     attempts = state.get("extract_attempts", 0) + 1
 
     if state["version"] == "weak":  # no validation: keep whatever came back
@@ -98,15 +87,15 @@ async def retrieve(state: State, config: RunnableConfig) -> dict:
 
 async def answer(state: State, config: RunnableConfig) -> dict:
     if state["version"] == "weak":  # no retrieval, free text, nothing to cite
-        _, template = load_prompt("answer_weak", "v1")
+        template, label = registry.load("answer_weak")
         llm = get_llm("answer", _cfg(config, "provider"))
-        text = (await llm.ainvoke([HumanMessage(render(template, message=state["message"]))])).content
-        return {"answer": text, "citations": [], "trace": ["answer: free text, no passages, no citations"]}
+        text = (await llm.ainvoke([HumanMessage(registry.fill(template, message=state["message"]))])).content
+        return {"answer": text, "citations": [], "trace": [f"answer: free text, no passages, no citations ({label})"]}
 
-    _, template = load_prompt("answer", "v1")
+    template, label = registry.load("answer")
     passages = "\n".join(f"[{p['id']}] {p['title']}: {p['text']}" for p in state["passages"])
     llm = get_llm("answer", _cfg(config, "provider"))
-    raw = (await llm.ainvoke([HumanMessage(render(template, passages=passages, message=state["message"]))])).content
+    raw = (await llm.ainvoke([HumanMessage(registry.fill(template, passages=passages, message=state["message"]))])).content
     obj, _ = find_json_object(raw)
     obj = obj or {}
     retrieved = {p["id"] for p in state["passages"]}
@@ -114,8 +103,8 @@ async def answer(state: State, config: RunnableConfig) -> dict:
     text = str(obj.get("answer", "")).strip()
     if not citations or not text or text == NOT_IN_FAQ:  # an uncited answer is not grounded: refuse it
         return {"answer": NOT_IN_FAQ, "citations": [],
-                "trace": [f"answer: {NOT_IN_FAQ} (model citations={obj.get('citations')})"]}
-    return {"answer": text, "citations": citations, "trace": [f"answer: cited {citations}"]}
+                "trace": [f"answer: {NOT_IN_FAQ} (model citations={obj.get('citations')}, {label})"]}
+    return {"answer": text, "citations": citations, "trace": [f"answer: cited {citations} ({label})"]}
 
 
 async def plan_action(state: State, config: RunnableConfig) -> dict:

@@ -12,11 +12,12 @@ import uuid
 
 from lmnr import Laminar, observe
 
-from src.agent.graph import build_graph, dumps, extraction_prompt, new_state, pending_interrupt, trace_text
+from src.agent.graph import build_graph, dumps, new_state, pending_interrupt, trace_text
 from src.config import load_models
 from src.data import DATA
 from src.http_client import make_http_client
 from src.llm import model_for
+from src.prompts import registry
 from src.runs import dataset_version, save_run
 from src.tracing import init_tracing
 from langgraph.types import Command
@@ -53,7 +54,8 @@ async def main(args):
     init_tracing()
     strong = args.version == "strong"
     graph = build_graph(strong=strong)
-    label = extraction_prompt()[1]
+    registry.sync_all()                       # new prompt files -> MLflow before loading by alias
+    label = registry.load("extract")[1]
     async with make_http_client() as client:
         for message in [args.message] if args.message else DEMO:
             r = await run_one(graph, args.version, message, args.provider, client, args)

@@ -10,7 +10,7 @@ import mlflow
 from langchain_core.messages import HumanMessage
 from lmnr import Laminar, observe
 
-from scripts.register_prompts import NAME, register_all
+from src.prompts import registry
 from src.config import load_models
 from src.data import DATA, load_tickets
 from src.eval.extraction import check, injection_outcome, summarize
@@ -19,6 +19,7 @@ from src.prompts import load_prompt, render, versions
 from src.runs import dataset_version, save_run
 from src.tracing import init_tracing
 
+NAME = "extract"
 N_TICKETS = 40
 INJECTION_ID = "d051"
 
@@ -47,7 +48,7 @@ def main():
     args = p.parse_args()
     init_tracing()
 
-    registry = register_all()
+    reg_versions = registry.sync(NAME)
     mlflow.set_experiment("task2-extraction")
     dev = load_tickets("dev")
     tickets = [t for t in dev if t["id"] != INJECTION_ID][:N_TICKETS]
@@ -60,7 +61,7 @@ def main():
         result = score_version(v, args.provider, tickets, injection)
         path = save_run(f"task2-{v}-{args.provider}", model_id, f"{NAME}/{v}", data_v, result, result["trace_id"])
         with mlflow.start_run(run_name=f"{v}-{args.provider}"):
-            mlflow.log_params({"prompt_version": v, "prompt_registry_uri": f"prompts:/{NAME}/{registry[v]}",
+            mlflow.log_params({"prompt_version": v, "prompt_registry_uri": f"prompts:/{NAME}/{reg_versions[v]}",
                                "model_id": model_id, "provider": args.provider, "dataset_version": data_v,
                                "n_tickets": len(tickets), "run_file": path.name})
             mlflow.log_metrics({"score": result["score"], **{f"rate_{k}": r for k, r in result["rates"].items()},
