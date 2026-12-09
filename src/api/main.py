@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -8,6 +9,7 @@ from src.api.core.logging import add_request_logging, setup_logging
 from src.api.routes import agent, health
 from src.api.services.agent_service import AgentService
 from src.config import get_settings, load_models
+from src.prompts import registry
 from src.tracing import init_tracing
 
 
@@ -15,6 +17,9 @@ from src.tracing import init_tracing
 async def lifespan(app: FastAPI):
     setup_logging()
     init_tracing()
+    # new src/prompts/<name>/vN.txt files -> MLflow registry. Fails fast if MLflow is down or a
+    # registered prompt file was edited (compose starts the api only once mlflow is healthy).
+    await asyncio.to_thread(registry.sync_all)
     async with make_http_client(get_settings().http_timeout_s) as client:  # one shared client per process
         app.state.http_client = client
         app.state.agent = AgentService(client, provider=load_models()["default_provider"])
