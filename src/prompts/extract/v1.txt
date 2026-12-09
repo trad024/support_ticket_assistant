@@ -1,0 +1,7 @@
+# version: v1
+# change: baseline. Bare instruction that names the fields only (no allowed values, no examples).
+---
+Extract the following fields from the customer support ticket and return them as JSON:
+category, urgency, product, requested_action, confidence.
+
+Ticket: {ticket}
