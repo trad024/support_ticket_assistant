@@ -16,6 +16,7 @@ from tests.test_agent import PASSAGES, FakeLLM, ticket_json
 @pytest.fixture
 def api(fake, monkeypatch):
     monkeypatch.setattr(main, "init_tracing", lambda: False)
+    monkeypatch.setattr(main.registry, "sync_all", lambda: {})          # no MLflow in unit tests
     monkeypatch.setattr(agent_service, "search", lambda client, q, k=3: asyncio.sleep(0, PASSAGES[:k]))
     fake(FakeLLM(ticket_json("refund")))
     with TestClient(main.app) as client:
