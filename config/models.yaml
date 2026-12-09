@@ -1,0 +1,32 @@
+# The ONLY place model IDs live. Every call goes through src/llm.py.
+# Rule: exact IDs only. No "latest", no floating aliases. Ollama tags also carry their digest.
+
+default_provider: groq
+
+providers:
+  groq:
+    price_source: https://console.groq.com/docs/models
+    price_checked: "2026-12-09"
+    tiers:
+      small:  { model_id: llama-3.1-8b-instant, usd_per_1m_in: null, usd_per_1m_out: null }  # "Contact sales": no public price
+      medium: { model_id: openai/gpt-oss-20b,   usd_per_1m_in: 0.17, usd_per_1m_out: 0.36 }
+      large:  { model_id: openai/gpt-oss-120b,  usd_per_1m_in: 0.33, usd_per_1m_out: 0.71 }
+
+  ollama:  # local, $0. Sized for a 4 GB GPU (GTX 1650). Fill each digest from `ollama list` after pulling.
+    tiers:
+      small:  { model_id: "llama3.2:1b", digest: "" }
+      medium: { model_id: "llama3.2:3b", digest: "" }
+      large:  { model_id: "qwen2.5:7b",  digest: "" }   # does not fit the GPU fully; partly runs on CPU
+
+embedding: { provider: ollama, model_id: "nomic-embed-text:v1.5", digest: "", dim: 768 }
+
+# Tier per agent step (Task 6 revisits this with evidence).
+steps:
+  extraction: medium
+  answer: medium
+  plan_action: small
+  judge: large
+
+# MLflow prompt registry: name -> alias the agent loads (prompts:/<name>@<alias>)
+prompts:
+  extract: production
