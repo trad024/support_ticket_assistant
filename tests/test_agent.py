@@ -33,21 +33,6 @@ class FakeLLM:
         return AIMessage(replies.pop(0) if len(replies) > 1 else replies[0])
 
 
-@pytest.fixture
-def fake(monkeypatch):
-    REFUNDS.clear()
-    _, v5 = load_prompt("extract", "v5")
-    monkeypatch.setattr(g, "extraction_prompt", lambda: (v5.replace("{ticket}", "{{ticket}}"), "extract@test"))
-
-    async def fake_search(client, query, k=3):
-        return PASSAGES[:k]
-    monkeypatch.setattr(g, "search", fake_search)
-
-    def use(llm):
-        monkeypatch.setattr(g, "get_llm", lambda step, provider=None: llm)
-    return use
-
-
 def run(graph, message, version, thread, resume=None):
     cfg = {"configurable": {"thread_id": thread}}
     payload = Command(resume=resume) if resume is not None else g.new_state(message, version)
