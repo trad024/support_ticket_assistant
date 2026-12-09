@@ -27,7 +27,6 @@ docker compose exec ollama ollama pull llama3.2:1b    # repeat for every ollama 
 Run a script or the tests inside the api image:
 
 ```bash
-docker compose run --rm --no-deps api python -m pytest      # all tests, offline (fake LLM)
 docker compose run --rm api python -m scripts.ingest_faq    # once: embed the FAQ into pgvector
 docker compose run --rm api python -m scripts.run_agent strong   # Task 3 "run-strong" (asks you to approve refunds)
 docker compose run --rm api python -m scripts.run_agent weak     # Task 3 "run-weak"
@@ -58,5 +57,5 @@ The agent loads them only from MLflow by alias (`prompts:/<name>@production`, al
 ## Ground rules
 
 - No API key in the repo. Keys come from `.env` (gitignored).
-- Every model call reads its pinned ID from `config/models.yaml` through `src/llm.py`. No floating aliases (`tests/test_config.py` enforces this).
+- Every model call reads its pinned ID from `config/models.yaml` through `src/llm.py`. No floating aliases: Groq IDs are exact, Ollama tags also carry their digest.
 - Every run writes `reports/runs/<run_id>.json` with model ID, prompt version, dataset version and date.

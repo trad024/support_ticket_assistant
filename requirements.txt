@@ -11,4 +11,3 @@ mlflow-skinny==3.18.0   # client only (prompt registry + runs); the server lives
 psycopg[binary]==3.3.10
 langgraph==1.3.0
 tenacity==9.2.1
-pytest==9.2.0

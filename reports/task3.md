@@ -8,7 +8,6 @@ All data is **synthetic**. Code: `src/agent/graph.py` (graph), `rag.py` (pgvecto
 docker compose run --rm api python -m scripts.ingest_faq          # once: embed the FAQ into pgvector
 docker compose run --rm api python -m scripts.run_agent strong    # = "make run-strong" (asks you to approve refunds)
 docker compose run --rm api python -m scripts.run_agent weak      # = "make run-weak"
-docker compose run --rm --no-deps api python -m pytest            # behaviour tests (offline)
 ```
 
 ## The graph
@@ -35,15 +34,18 @@ Design choices:
 - **`plan_action` is rule-based** (regex `ORD-\d{6}` and the validated `requested_action`), not an LLM. Task 1 showed a small model inventing `ORD-987654`.
 - **An answer without a valid citation is refused** (replaced with "not in FAQ"). Citations not among the retrieved IDs are dropped.
 
-## Required behaviour, tested (`tests/test_agent.py`, all passing)
+## Required behaviour, shown in the run files
 
-| requirement | test |
+The repo has no automated test suite. The evidence is the traces of real runs on Groq (`reports/runs/`):
+
+| requirement | evidence |
 |---|---|
-| every state transition appears in the trace | `test_every_transition_is_in_the_trace` checks the exact node sequence |
-| a refund never executes without an approval record | `test_refund_never_executes_without_approval`: paused, rejected and anonymous approval all pay nothing; only an approval with a reviewer pays, and the record is in the state. `test_refund_above_200_needs_a_supervisor` |
-| no FAQ answer → "not in FAQ", no citations | `test_question_without_faq_answer_returns_not_in_faq`: model says not in FAQ / cites an invented `faq-99` / returns prose |
-| invalid extraction: retry once, then a human | `test_invalid_extraction_retries_once_then_goes_to_human` |
-| weak: no retrieval, no gate, no validation | `test_weak_has_no_retrieval_no_gate_no_validation`: no such nodes, an invalid ticket accepted, a refund paid with no approval |
+| every state transition appears in the trace | every `agent-*` run file lists each node it passed through, in order (see the two annotated traces below) |
+| a refund never executes without an approval record | `20261209-083449_agent-strong-groq_804324.json`: the graph paused at `approval_gate`, and `issue_refund` ran only after the decision was stored in `state.approval` |
+| no FAQ answer → "not in FAQ", no citations | `20261209-083446_agent-strong-groq_4fdbdf.json` ("Do you sell iPhones?") returned `not in FAQ` with `citations: []` |
+| weak: no retrieval, no gate, no validation | the `agent-weak-*` runs show no `retrieve` and no `approval_gate` step, `classify_extract: NOT validated`, and the refund `EXECUTED WITHOUT APPROVAL` |
+
+Not shown by a run yet: a rejected approval, the supervisor rule above 200 TND, and retry → human after an invalid extraction. You can trigger them from Swagger (`/tickets`, then `/approvals/{thread_id}` with `approved: false`, or a refund on `ORD-109876` at 350 TND).
 
 ## Annotated trace: strong, refund path
 
