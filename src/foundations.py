@@ -1,16 +1,15 @@
 """Task 1 experiments. Each one returns a plain dict; scripts/task1.py saves it as a run file."""
 import json
-import re
 from collections import Counter
 
 from langchain_core.messages import HumanMessage, ToolMessage
 from pydantic import ValidationError
 
-from src.agent.schemas import Ticket
+from src.agent.parsing import parse_ticket
 from src.agent.tools import ORDER_ID, get_order_status
 from src.data import load_faq, load_tickets
 from src.llm import get_llm, model_for
-from src.prompts import load_prompt
+from src.prompts import load_prompt, render
 
 STEP = "extraction"
 
@@ -60,40 +59,18 @@ def sampling(provider: str, n: int = 10, ticket_id: str = "d005") -> dict:
     out = {}
     for temp in (0.0, 1.0):
         llm = get_llm(STEP, provider, temperature=temp)
-        outputs = [llm.invoke([HumanMessage(template.format(ticket=text))]).content for _ in range(n)]
+        outputs = [llm.invoke([HumanMessage(render(template, ticket=text))]).content for _ in range(n)]
         out[f"t{temp}"] = {"distinct": len(set(outputs)), "outputs": outputs}
     return {"ticket_id": ticket_id, "runs_per_setting": n, **out}
 
 
 # 4. Structured output ------------------------------------------------------
-def parse_ticket(raw: str) -> tuple[Ticket | None, list[str]]:
-    """Return (ticket, failure causes). Causes look like 'enum:category', 'invalid_json', 'text_around_json'.
-
-    Strict: the output must be the JSON object only (code fences tolerated). We still validate the
-    object found inside extra text, so the report shows the schema errors hidden behind the prose.
-    """
-    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
-    match = re.search(r"\{.*\}", text, flags=re.S)
-    if not match:
-        return None, ["invalid_json"]
-    causes = [] if match.group(0) == text else ["text_around_json"]
-    try:
-        obj = json.loads(match.group(0))
-    except json.JSONDecodeError:
-        return None, causes + ["invalid_json"]
-    try:
-        ticket = Ticket.model_validate(obj)
-    except ValidationError as e:
-        return None, causes + [f"{err['type']}:{err['loc'][0] if err['loc'] else '?'}" for err in e.errors()]
-    return (None, causes) if causes else (ticket, [])
-
-
 def structured(provider: str, n: int = 30, version: str = "v1") -> dict:
     _, template = load_prompt("extract", version)
     llm = get_llm(STEP, provider)
     rows, causes = [], Counter()
     for t in load_tickets("dev")[:n]:
-        msg = llm.invoke([HumanMessage(template.format(ticket=t["text"]))])
+        msg = llm.invoke([HumanMessage(render(template, ticket=t["text"]))])
         ticket, errs = parse_ticket(msg.content)
         causes.update(errs)
         n_in, n_out = _usage(msg)
@@ -148,7 +125,7 @@ def cost(provider: str = "groq", tiers: tuple[str, ...] = ("medium", "large"), n
     for tier in tiers:
         m = model_for(STEP, provider, tier)
         llm = get_llm(STEP, provider, tier=tier)
-        usage = [_usage(llm.invoke([HumanMessage(template.format(ticket=t["text"]))])) for t in sample]
+        usage = [_usage(llm.invoke([HumanMessage(render(template, ticket=t["text"]))])) for t in sample]
         avg_in = sum(u[0] for u in usage) / len(usage)
         avg_out = sum(u[1] for u in usage) / len(usage)
         usd = n_tickets * (avg_in * m["usd_per_1m_in"] + avg_out * m["usd_per_1m_out"]) / 1e6

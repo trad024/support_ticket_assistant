@@ -1,5 +1,5 @@
 from src.agent.tools import get_order_status
-from src.foundations import parse_ticket
+from src.agent.parsing import parse_ticket
 
 GOOD = '{"category": "refund", "urgency": 3, "product": "none", "requested_action": "refund", "confidence": 0.9}'
 
