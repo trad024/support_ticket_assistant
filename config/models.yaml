@@ -14,11 +14,11 @@ providers:
 
   ollama:  # local, $0. Sized for a 4 GB GPU (GTX 1650). Fill each digest from `ollama list` after pulling.
     tiers:
-      small:  { model_id: "llama3.2:1b", digest: "" }
-      medium: { model_id: "llama3.2:3b", digest: "" }
-      large:  { model_id: "qwen2.5:7b",  digest: "" }   # does not fit the GPU fully; partly runs on CPU
+      small:  { model_id: "llama3.2:1b", digest: "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878" }
+      medium: { model_id: "llama3.2:3b", digest: "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72" }
+      large:  { model_id: "qwen2.5:7b",  digest: "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e" }   # does not fit the GPU fully; partly runs on CPU
 
-embedding: { provider: ollama, model_id: "nomic-embed-text:v1.5", digest: "", dim: 768 }
+embedding: { provider: ollama, model_id: "nomic-embed-text:v1.5", digest: "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f", dim: 768 }
 
 # Tier per agent step (Task 6 revisits this with evidence).
 steps:
