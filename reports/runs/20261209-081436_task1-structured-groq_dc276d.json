@@ -1,0 +1,423 @@
+{
+  "run_id": "20261209-081436_task1-structured-groq_dc276d",
+  "kind": "task1-structured-groq",
+  "date": "2026-12-09T08:14:36.317633+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "extract/v1",
+  "dataset_version": "ca4fec5392c4",
+  "trace_id": "0eafdb0f-0a04-4988-dbcd-860afb3bfc0c",
+  "results": {
+    "n": 30,
+    "failed": 30,
+    "fail_share": 1.0,
+    "top3_causes": [
+      [
+        "int_parsing:urgency",
+        30
+      ],
+      [
+        "enum:product",
+        30
+      ],
+      [
+        "enum:requested_action",
+        29
+      ]
+    ],
+    "all_causes": {
+      "enum:category": 28,
+      "int_parsing:urgency": 30,
+      "enum:product": 30,
+      "enum:requested_action": 29
+    },
+    "rows": [
+      {
+        "id": "d001",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 114,
+        "output_tokens": 201,
+        "raw": "```json\n{\n  \"category\": \"account_balance\",\n  \"urgency\": \"low\",\n  \"product\": \"prepaid SIM\",\n  \"requested_action\": \"check credit balance\",\n  \"confidence\": 0.97\n}\n```"
+      },
+      {
+        "id": "d002",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 122,
+        "output_tokens": 238,
+        "raw": "```json\n{\n  \"category\": \"Top‑up / Recharge Issue\",\n  \"urgency\": \"high\",\n  \"product\": \"prepaid mobile line\",\n  \"requested_action\": \"investigate missing recharge and credit the account\",\n  \"confidence\": 0.92\n}\n```"
+      },
+      {
+        "id": "d003",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 109,
+        "output_tokens": 170,
+        "raw": "{\n  \"category\": \"Billing\",\n  \"urgency\": \"Low\",\n  \"product\": \"Postpaid\",\n  \"requested_action\": \"Provide the monthly due date for the postpaid bill\",\n  \"confidence\": 0.96\n}"
+      },
+      {
+        "id": "d004",
+        "valid": false,
+        "errors": [
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 123,
+        "output_tokens": 206,
+        "raw": "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"postpaid plan\",\n  \"requested_action\": \"dispute bill\",\n  \"confidence\": 0.95\n}\n```"
+      },
+      {
+        "id": "d005",
+        "valid": false,
+        "errors": [
+          "int_parsing:urgency",
+          "enum:product"
+        ],
+        "input_tokens": 119,
+        "output_tokens": 243,
+        "raw": "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d006",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 118,
+        "output_tokens": 200,
+        "raw": "```json\n{\n  \"category\": \"order_status\",\n  \"urgency\": \"medium\",\n  \"product\": \"SIM card\",\n  \"requested_action\": \"provide order tracking/status for order ORD-118902\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d007",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 114,
+        "output_tokens": 224,
+        "raw": "```json\n{\n  \"category\": \"Service outage\",\n  \"urgency\": \"High\",\n  \"product\": \"Fiber broadband\",\n  \"requested_action\": \"Repair/restore service\",\n  \"confidence\": 0.95\n}\n```"
+      },
+      {
+        "id": "d008",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 116,
+        "output_tokens": 253,
+        "raw": "```json\n{\n  \"category\": \"Speed Issue\",\n  \"urgency\": \"Medium\",\n  \"product\": \"Fibre Broadband\",\n  \"requested_action\": \"Investigate and resolve slow evening speeds\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d009",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 111,
+        "output_tokens": 187,
+        "raw": "```json\n{\n  \"category\": \"setup\",\n  \"urgency\": \"low\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"setup instructions\",\n  \"confidence\": 0.97\n}\n```"
+      },
+      {
+        "id": "d010",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 116,
+        "output_tokens": 186,
+        "raw": "```json\n{\n  \"category\": \"International Roaming\",\n  \"urgency\": \"high\",\n  \"product\": \"prepaid mobile line\",\n  \"requested_action\": \"activate roaming\",\n  \"confidence\": 0.97\n}\n```"
+      },
+      {
+        "id": "d011",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 109,
+        "output_tokens": 194,
+        "raw": "```json\n{\n  \"category\": \"Lost/Stolen Device\",\n  \"urgency\": \"high\",\n  \"product\": \"SIM\",\n  \"requested_action\": \"block SIM\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d012",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 109,
+        "output_tokens": 192,
+        "raw": "```json\n{\n  \"category\": \"SIM Management\",\n  \"urgency\": \"low\",\n  \"product\": \"SIM\",\n  \"requested_action\": \"Switch to eSIM\",\n  \"confidence\": 0.98\n}\n```"
+      },
+      {
+        "id": "d013",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 112,
+        "output_tokens": 226,
+        "raw": "```json\n{\n  \"category\": \"plan_change\",\n  \"urgency\": \"low\",\n  \"product\": \"postpaid plan\",\n  \"requested_action\": \"downgrade to a cheaper plan\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d014",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 111,
+        "output_tokens": 239,
+        "raw": "```json\n{\n  \"category\": \"Cancellation\",\n  \"urgency\": \"Medium\",\n  \"product\": \"Fibre\",\n  \"requested_action\": \"Cancel contract\",\n  \"confidence\": 0.97\n}\n```"
+      },
+      {
+        "id": "d015",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 120,
+        "output_tokens": 233,
+        "raw": "```json\n{\n  \"category\": \"order inquiry\",\n  \"urgency\": \"low\",\n  \"product\": null,\n  \"requested_action\": \"provide order details for the brother's recent order\",\n  \"confidence\": 0.85\n}\n```"
+      },
+      {
+        "id": "d016",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 114,
+        "output_tokens": 290,
+        "raw": "```json\n{\n  \"category\": \"Network Issue\",\n  \"urgency\": \"High\",\n  \"product\": \"Postpaid Mobile Service\",\n  \"requested_action\": \"Restore signal / service\",\n  \"confidence\": 0.95\n}\n```"
+      },
+      {
+        "id": "d017",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 117,
+        "output_tokens": 215,
+        "raw": "```json\n{\n  \"category\": \"Installation Delay\",\n  \"urgency\": \"High\",\n  \"product\": \"Fibre Internet\",\n  \"requested_action\": \"Schedule technician for installation\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d018",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 112,
+        "output_tokens": 223,
+        "raw": "```json\n{\n  \"category\": \"plan_inquiry\",\n  \"urgency\": \"low\",\n  \"product\": \"family postpaid plan\",\n  \"requested_action\": \"request_information\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d019",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 120,
+        "output_tokens": 221,
+        "raw": "{\n  \"category\": \"billing_discrepancy\",\n  \"urgency\": \"medium\",\n  \"product\": \"postpaid\",\n  \"requested_action\": \"explain_charge\",\n  \"confidence\": 0.95\n}"
+      },
+      {
+        "id": "d020",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 121,
+        "output_tokens": 223,
+        "raw": "```json\n{\n  \"category\": \"Refund\",\n  \"urgency\": \"Medium\",\n  \"product\": \"Order\",\n  \"requested_action\": \"Refund\",\n  \"confidence\": 0.95\n}\n```"
+      },
+      {
+        "id": "d021",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 116,
+        "output_tokens": 210,
+        "raw": "```json\n{\n  \"category\": \"Refund Request\",\n  \"urgency\": \"high\",\n  \"product\": \"phone\",\n  \"requested_action\": \"Refund 350 TND for order ORD-109876\",\n  \"confidence\": 0.97\n}\n```"
+      },
+      {
+        "id": "d022",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 111,
+        "output_tokens": 215,
+        "raw": "```json\n{\n  \"category\": \"shipping\",\n  \"urgency\": \"low\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"inquire about free delivery\",\n  \"confidence\": 0.99\n}\n```"
+      },
+      {
+        "id": "d023",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 107,
+        "output_tokens": 188,
+        "raw": "```json\n{\n  \"category\": \"SIM Replacement\",\n  \"urgency\": \"low\",\n  \"product\": \"SIM\",\n  \"requested_action\": \"price inquiry\",\n  \"confidence\": 0.99\n}\n```"
+      },
+      {
+        "id": "d024",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 112,
+        "output_tokens": 245,
+        "raw": "```json\n{\n  \"category\": \"Connectivity\",\n  \"urgency\": \"High\",\n  \"product\": \"4G Box\",\n  \"requested_action\": \"Investigate and resolve frequent disconnections\",\n  \"confidence\": 0.94\n}\n```"
+      },
+      {
+        "id": "d025",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 111,
+        "output_tokens": 215,
+        "raw": "```json\n{\n  \"category\": \"store_hours\",\n  \"urgency\": \"low\",\n  \"product\": null,\n  \"requested_action\": \"provide_store_hours\",\n  \"confidence\": 0.98\n}\n```"
+      },
+      {
+        "id": "d026",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 116,
+        "output_tokens": 337,
+        "raw": "```json\n{\n  \"category\": \"login issue\",\n  \"urgency\": \"high\",\n  \"product\": \"NovaTel app\",\n  \"requested_action\": \"reset password\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d027",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 111,
+        "output_tokens": 295,
+        "raw": "```json\n{\n  \"category\": \"Data Connectivity\",\n  \"urgency\": \"Medium\",\n  \"product\": \"Prepaid Mobile Service\",\n  \"requested_action\": \"Restore mobile data service\",\n  \"confidence\": 0.94\n}\n```"
+      },
+      {
+        "id": "d028",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 132,
+        "output_tokens": 275,
+        "raw": "```json\n{\n  \"category\": \"billing_dispute\",\n  \"urgency\": \"medium\",\n  \"product\": \"postpaid_mobile\",\n  \"requested_action\": \"dispute_charge\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d029",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 107,
+        "output_tokens": 195,
+        "raw": "```json\n{\n  \"category\": \"order_status\",\n  \"urgency\": \"low\",\n  \"product\": null,\n  \"requested_action\": \"provide_status\",\n  \"confidence\": 0.93\n}\n```"
+      },
+      {
+        "id": "d030",
+        "valid": false,
+        "errors": [
+          "enum:category",
+          "int_parsing:urgency",
+          "enum:product",
+          "enum:requested_action"
+        ],
+        "input_tokens": 113,
+        "output_tokens": 263,
+        "raw": "```json\n{\n  \"category\": \"Number Portability\",\n  \"urgency\": \"low\",\n  \"product\": [\"Prepaid Mobile Service\", \"Postpaid Mobile Service\"],\n  \"requested_action\": \"Retain current phone number while switching from prepaid to postpaid\",\n  \"confidence\": 0.96\n}\n```"
+      }
+    ]
+  }
+}

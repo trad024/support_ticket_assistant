@@ -1,0 +1,40 @@
+{
+  "run_id": "20261209-081229_task1-context-groq_545a05",
+  "kind": "task1-context-groq",
+  "date": "2026-12-09T08:12:29.711040+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "extract/v1",
+  "dataset_version": "ca4fec5392c4",
+  "trace_id": "9e5bba3e-2773-277e-6b52-d41488499769",
+  "results": {
+    "steps": [
+      {
+        "copies": 1,
+        "chars": 3954,
+        "ok": true,
+        "input_tokens": 1007
+      },
+      {
+        "copies": 2,
+        "chars": 7860,
+        "ok": true,
+        "input_tokens": 1933
+      },
+      {
+        "copies": 4,
+        "chars": 15672,
+        "ok": true,
+        "input_tokens": 3785
+      },
+      {
+        "copies": 8,
+        "chars": 31296,
+        "ok": false,
+        "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_REDACTED` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8029, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      }
+    ],
+    "last_ok_tokens": 3785,
+    "failed": true,
+    "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_REDACTED` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8029, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  }
+}

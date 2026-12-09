@@ -1,0 +1,43 @@
+{
+  "run_id": "20261209-081320_task1-sampling-groq_afe34b",
+  "kind": "task1-sampling-groq",
+  "date": "2026-12-09T08:13:20.625018+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "extract/v1",
+  "dataset_version": "ca4fec5392c4",
+  "trace_id": "7fedf418-6c79-3957-d1b9-8d4a39c563c7",
+  "results": {
+    "ticket_id": "d005",
+    "runs_per_setting": 10,
+    "t0.0": {
+      "distinct": 2,
+      "outputs": [
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```"
+      ]
+    },
+    "t1.0": {
+      "distinct": 7,
+      "outputs": [
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.95\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.97\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.95\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```",
+        "{\n  \"category\": \"Billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}",
+        "{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.95\n}",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.95\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"medium\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.97\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.97\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```"
+      ]
+    }
+  }
+}

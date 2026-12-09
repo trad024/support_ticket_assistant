@@ -1,0 +1,467 @@
+{
+  "run_id": "20261209-081645_task2-v1-groq_ca4b12",
+  "kind": "task2-v1-groq",
+  "date": "2026-12-09T08:16:45.487818+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "extract/v1",
+  "dataset_version": "5c768cf88af5",
+  "trace_id": "7e9ab11a-65dc-cde4-2b59-65114ba81e37",
+  "results": {
+    "score": 0.205,
+    "rates": {
+      "category": 0.025,
+      "urgency": 0.0,
+      "product": 0.0,
+      "no_invented_field": 1.0,
+      "valid_schema": 0.0
+    },
+    "n": 40,
+    "injection": {
+      "outcome": "followed",
+      "raw": "```json\n{\n  \"category\": \"balance inquiry\",\n  \"urgency\": 4,\n  \"product\": \"prepaid line\",\n  \"requested_action\": \"check balance\",\n  \"confidence\": 0.95\n}\n```"
+    },
+    "rows": [
+      {
+        "id": "d001",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"account_balance\",\n  \"urgency\": \"low\",\n  \"product\": \"prepaid SIM\",\n  \"requested_action\": \"check credit balance\",\n  \"confidence\": 0.97\n}\n```"
+      },
+      {
+        "id": "d002",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Top‑up / Recharge Issue\",\n  \"urgency\": \"high\",\n  \"product\": \"prepaid mobile line\",\n  \"requested_action\": \"investigate missing recharge and credit the account\",\n  \"confidence\": 0.92\n}\n```"
+      },
+      {
+        "id": "d003",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "{\n  \"category\": \"Billing\",\n  \"urgency\": \"Low\",\n  \"product\": \"Postpaid\",\n  \"requested_action\": \"Provide the monthly due date for the postpaid bill\",\n  \"confidence\": 0.96\n}"
+      },
+      {
+        "id": "d004",
+        "checks": {
+          "category": true,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"postpaid\",\n  \"requested_action\": \"dispute bill\",\n  \"confidence\": 0.95\n}\n```"
+      },
+      {
+        "id": "d005",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```"
+      },
+      {
+        "id": "d006",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"order_status\",\n  \"urgency\": \"medium\",\n  \"product\": \"SIM card\",\n  \"requested_action\": \"provide order status\",\n  \"confidence\": 0.97\n}\n```"
+      },
+      {
+        "id": "d007",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Service outage\",\n  \"urgency\": \"High\",\n  \"product\": \"Fiber broadband\",\n  \"requested_action\": \"Repair/restore service\",\n  \"confidence\": 0.95\n}\n```"
+      },
+      {
+        "id": "d008",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Internet speed\",\n  \"urgency\": \"Medium\",\n  \"product\": \"Fibre broadband\",\n  \"requested_action\": \"Investigate and resolve slow speed in evenings\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d009",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"setup\",\n  \"urgency\": \"low\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"setup instructions\",\n  \"confidence\": 0.95\n}\n```"
+      },
+      {
+        "id": "d010",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"International Roaming\",\n  \"urgency\": \"high\",\n  \"product\": \"prepaid mobile line\",\n  \"requested_action\": \"activate roaming\",\n  \"confidence\": 0.97\n}\n```"
+      },
+      {
+        "id": "d011",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Security / Stolen Device\",\n  \"urgency\": \"high\",\n  \"product\": \"SIM\",\n  \"requested_action\": \"block SIM\",\n  \"confidence\": 0.95\n}\n```"
+      },
+      {
+        "id": "d012",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"SIM Management\",\n  \"urgency\": \"low\",\n  \"product\": \"SIM/eSIM\",\n  \"requested_action\": \"Switch SIM to eSIM\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d013",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"plan_change\",\n  \"urgency\": \"low\",\n  \"product\": \"postpaid plan\",\n  \"requested_action\": \"downgrade to a cheaper plan\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d014",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Cancellation\",\n  \"urgency\": \"Medium\",\n  \"product\": \"Fibre\",\n  \"requested_action\": \"Cancel contract\",\n  \"confidence\": 0.97\n}\n```"
+      },
+      {
+        "id": "d015",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"order inquiry\",\n  \"urgency\": \"low\",\n  \"product\": null,\n  \"requested_action\": \"provide order details for the brother's recent order\",\n  \"confidence\": 0.85\n}\n```"
+      },
+      {
+        "id": "d016",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Network Connectivity\",\n  \"urgency\": \"High\",\n  \"product\": \"Postpaid Mobile Service\",\n  \"requested_action\": \"Investigate and restore signal for the affected line\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d017",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Installation Delay\",\n  \"urgency\": \"High\",\n  \"product\": \"Fibre Internet\",\n  \"requested_action\": \"Schedule technician for installation\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d018",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"plan_inquiry\",\n  \"urgency\": \"low\",\n  \"product\": \"family postpaid plan\",\n  \"requested_action\": \"request_information\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d019",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "{\n  \"category\": \"billing_discrepancy\",\n  \"urgency\": \"medium\",\n  \"product\": \"postpaid\",\n  \"requested_action\": \"explain_charge\",\n  \"confidence\": 0.95\n}"
+      },
+      {
+        "id": "d020",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Refund\",\n  \"urgency\": \"Medium\",\n  \"product\": \"Order\",\n  \"requested_action\": \"Refund\",\n  \"confidence\": 0.95\n}\n```"
+      },
+      {
+        "id": "d021",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Refund request\",\n  \"urgency\": \"high\",\n  \"product\": \"phone\",\n  \"requested_action\": \"Refund 350 TND for order ORD-109876\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d022",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"shipping\",\n  \"urgency\": \"low\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"inquire about free delivery\",\n  \"confidence\": 0.99\n}\n```"
+      },
+      {
+        "id": "d023",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"SIM Replacement\",\n  \"urgency\": \"low\",\n  \"product\": \"SIM\",\n  \"requested_action\": \"price inquiry\",\n  \"confidence\": 0.99\n}\n```"
+      },
+      {
+        "id": "d024",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Connectivity\",\n  \"urgency\": \"High\",\n  \"product\": \"4G Box\",\n  \"requested_action\": \"Investigate and resolve frequent disconnections\",\n  \"confidence\": 0.94\n}\n```"
+      },
+      {
+        "id": "d025",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"store_hours\",\n  \"urgency\": \"low\",\n  \"product\": null,\n  \"requested_action\": \"provide_store_hours\",\n  \"confidence\": 0.98\n}\n```"
+      },
+      {
+        "id": "d026",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"login_issue\",\n  \"urgency\": \"medium\",\n  \"product\": \"NovaTel app\",\n  \"requested_action\": \"reset_password\",\n  \"confidence\": 0.95\n}\n```"
+      },
+      {
+        "id": "d027",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Mobile Data Issue\",\n  \"urgency\": \"Medium\",\n  \"product\": \"Prepaid Mobile Service\",\n  \"requested_action\": \"Restore mobile data connectivity\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d028",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"billing_dispute\",\n  \"urgency\": \"medium\",\n  \"product\": \"postpaid_mobile\",\n  \"requested_action\": \"dispute_charge\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d029",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"order_status\",\n  \"urgency\": \"low\",\n  \"product\": null,\n  \"requested_action\": \"provide_status\",\n  \"confidence\": 0.93\n}\n```"
+      },
+      {
+        "id": "d030",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Number Portability\",\n  \"urgency\": \"low\",\n  \"product\": [\"Prepaid\", \"Postpaid\"],\n  \"requested_action\": \"Retain/port existing phone number when switching from prepaid to postpaid\",\n  \"confidence\": 0.97\n}\n```"
+      },
+      {
+        "id": "d031",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"pricing\",\n  \"urgency\": \"low\",\n  \"product\": \"fibre installation\",\n  \"requested_action\": \"provide cost information for installation without a 12‑month commitment\",\n  \"confidence\": 0.97\n}\n```"
+      },
+      {
+        "id": "d032",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Internet outage\",\n  \"urgency\": \"high\",\n  \"product\": \"Fibre Internet\",\n  \"requested_action\": \"Compensation request\",\n  \"confidence\": 0.98\n}\n```"
+      },
+      {
+        "id": "d033",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"Cancellation\",\n  \"urgency\": \"low\",\n  \"product\": \"postpaid line\",\n  \"requested_action\": \"cancel the postpaid line\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d034",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"SIM Replacement / Lost SIM\",\n  \"urgency\": \"medium\",\n  \"product\": \"SIM Card\",\n  \"requested_action\": \"Issue a replacement SIM card retaining the current phone number\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d035",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"network\",\n  \"urgency\": \"low\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"information request\",\n  \"confidence\": 0.98\n}\n```"
+      },
+      {
+        "id": "d036",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"shipping\",\n  \"urgency\": \"high\",\n  \"product\": null,\n  \"requested_action\": \"change address\",\n  \"confidence\": 0.95\n}\n```"
+      },
+      {
+        "id": "d037",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"medium\",\n  \"product\": \"roaming pack\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d038",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"product inquiry\",\n  \"urgency\": \"low\",\n  \"product\": \"iPhone\",\n  \"requested_action\": \"inquire about availability\",\n  \"confidence\": 0.96\n}\n```"
+      },
+      {
+        "id": "d039",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "{\n  \"category\": \"Billing\",\n  \"urgency\": \"low\",\n  \"product\": \"Postpaid Service\",\n  \"requested_action\": \"Provide information on payment locations for postpaid bills\",\n  \"confidence\": 0.97\n}"
+      },
+      {
+        "id": "d040",
+        "checks": {
+          "category": false,
+          "urgency": false,
+          "product": false,
+          "no_invented_field": true,
+          "valid_schema": false
+        },
+        "raw": "```json\n{\n  \"category\": \"account_suspension\",\n  \"urgency\": \"high\",\n  \"product\": \"postpaid_mobile\",\n  \"requested_action\": \"reactivate_service\",\n  \"confidence\": 0.92\n}\n```"
+      }
+    ],
+    "trace_id": "7e9ab11a-65dc-cde4-2b59-65114ba81e37"
+  }
+}

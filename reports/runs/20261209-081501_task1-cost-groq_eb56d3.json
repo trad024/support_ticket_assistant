@@ -1,0 +1,30 @@
+{
+  "run_id": "20261209-081501_task1-cost-groq_eb56d3",
+  "kind": "task1-cost-groq",
+  "date": "2026-12-09T08:15:01.819272+00:00",
+  "model_id": "see results.models",
+  "prompt_version": "extract/v1",
+  "dataset_version": "ca4fec5392c4",
+  "trace_id": "0efdba32-d556-0f5e-c279-5e75368a3e11",
+  "results": {
+    "n_sample": 10,
+    "models": {
+      "openai/gpt-oss-20b": {
+        "tier": "small",
+        "avg_input_tokens": 116.2,
+        "avg_output_tokens": 235.2,
+        "usd_per_1m_in": 0.17,
+        "usd_per_1m_out": 0.36,
+        "usd_for_1000_tickets": 0.1044
+      },
+      "openai/gpt-oss-120b": {
+        "tier": "medium",
+        "avg_input_tokens": 116.2,
+        "avg_output_tokens": 212.1,
+        "usd_per_1m_in": 0.33,
+        "usd_per_1m_out": 0.71,
+        "usd_for_1000_tickets": 0.1889
+      }
+    }
+  }
+}
