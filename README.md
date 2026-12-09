@@ -35,6 +35,16 @@ docker compose run --rm api python -m scripts.task1 --provider groq
 docker compose run --rm api python -m scripts.task2 --provider groq
 ```
 
+## Prompts (MLflow prompt registry)
+
+Every folder in `src/prompts/` is a prompt (`extract`, `answer`, `answer_weak`); each `vN.txt` is an immutable version with a `# change:` header.
+The agent loads them only from MLflow by alias (`prompts:/<name>@production`, aliases in `config/models.yaml`).
+
+- **Add a version:** create `src/prompts/<name>/vN+1.txt`, then restart the api (`docker compose restart api`): it registers new files at startup. Or run `python -m scripts.register_prompts`.
+- **Promote it:** `docker compose run --rm api python -m scripts.register_prompts --promote <name> vN`, then restart the api.
+- **Edited a registered file?** The sync refuses it: add a new version instead.
+- UI: http://localhost:5000, **AI Registry → Prompts**.
+
 ## API (http://localhost:8080/docs)
 
 | Method | Path | Does |
