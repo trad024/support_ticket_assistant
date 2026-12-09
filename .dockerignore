@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+mlruns
+notebooks
+reports
+docker
+docker-compose.yml
+Dockerfile
+*.md
+!README.md
