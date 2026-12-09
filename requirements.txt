@@ -9,4 +9,6 @@ langchain-ollama==1.2.0
 lmnr==0.9.4
 mlflow-skinny==3.18.0   # client only (prompt registry + runs); the server lives in its own image
 psycopg[binary]==3.3.10
+langgraph==1.3.0
+tenacity==9.2.1
 pytest==9.2.0
