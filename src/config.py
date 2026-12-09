@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
 
     groq_api_key: str = ""
-    pg_url: str = "postgresql://tickets:change-me@localhost:5432/tickets"
+    pg_url: str = "postgresql://tickets:change-me@localhost:5432/tickets"  # host run; docker uses tickets-db
     mlflow_tracking_uri: str = "http://localhost:5000"
     ollama_url: str = "http://localhost:11434"
 

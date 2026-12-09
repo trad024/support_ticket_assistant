@@ -1,5 +1,5 @@
 services:
-  postgres:
+  tickets-db:   # not "postgres": Laminar's network already has a host with that name
     image: pgvector/pgvector:1.0.0-pg16
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -18,13 +18,13 @@ services:
     build: { context: ., dockerfile: docker/mlflow.Dockerfile }
     command: >
       mlflow server --host 0.0.0.0 --port 5000
-      --backend-store-uri postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/mlflow
+      --backend-store-uri postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@tickets-db:5432/mlflow
       --artifacts-destination /mlartifacts
       --allowed-hosts "*"
     volumes: [mlartifacts:/mlartifacts]
     ports: ["5000:5000"]
     depends_on:
-      postgres: { condition: service_healthy }
+      tickets-db: { condition: service_healthy }
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
       interval: 10s
@@ -45,7 +45,7 @@ services:
     volumes: [./reports:/app/reports]   # run files land on the host
     ports: ["8080:8080"]                # 8000-8002 are taken by Laminar
     depends_on:
-      postgres: { condition: service_healthy }
+      tickets-db: { condition: service_healthy }
       mlflow: { condition: service_healthy }
       ollama: { condition: service_started }
     networks: [default, lmnr]
