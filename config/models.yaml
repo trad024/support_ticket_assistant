@@ -28,5 +28,6 @@ steps:
   judge: large
 
 # MLflow prompt registry: name -> alias the agent loads (prompts:/<name>@<alias>)
+# extract@production -> v5 (Task 2 winner, set with: python -m scripts.register_prompts --promote v5)
 prompts:
   extract: production
