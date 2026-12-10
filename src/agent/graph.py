@@ -81,6 +81,7 @@ async def classify_extract(state: State, config: RunnableConfig) -> dict:
 
 async def retrieve(state: State, config: RunnableConfig) -> dict:
     passages = await search(_cfg(config, "http_client"), state["message"], k=3)
+    passages = [p for p in passages if p["score"] >= 0.70]  # DELIBERATE REGRESSION (Task 4): threshold too high
     return {"passages": passages,
             "trace": [f"retrieve: {[(p['id'], p['score']) for p in passages]}"]}
 

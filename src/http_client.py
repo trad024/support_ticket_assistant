@@ -6,9 +6,12 @@ Never use it on non-idempotent calls (refunds, approvals): a retried POST there 
 import httpx
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
-RETRY_STATUS = {429, 502, 503, 504}
+RETRY_STATUS = {429, 502, 503, 504} #429 Too Many Requests
+                                    #502 Bad Gateway
+                                    #503 Service Unavailable
+                                    #504 Gateway Timeout
 
-
+                            
 def make_http_client(timeout_s: float = 30.0) -> httpx.AsyncClient:
     return httpx.AsyncClient(
         timeout=httpx.Timeout(timeout_s),
