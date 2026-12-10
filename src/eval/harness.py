@@ -49,9 +49,9 @@ def check(ticket: dict, state: dict) -> dict[str, bool]:
 
 
 async def run_suite(config: dict, model_id: str, split: str) -> Path:
-    """config: {"version": "strong" | "weak", "provider": "groq" | "ollama"}."""
-    version, provider = config["version"], config["provider"]
-    pinned = model_for("extraction", provider)["model_id"]
+    """config: {"version": "strong" | "weak", "provider": "groq" | "ollama", "tier": optional override}."""
+    version, provider, tier = config["version"], config["provider"], config.get("tier")
+    pinned = model_for("extraction", provider, tier)["model_id"]
     assert model_id == pinned, f"{model_id} is not the pinned model for this step ({pinned})"
 
     registry.sync_all()
@@ -60,7 +60,7 @@ async def run_suite(config: dict, model_id: str, split: str) -> Path:
     cases = []
     async with make_http_client() as client:
         for t in tickets:
-            cfg = {"configurable": {"thread_id": str(uuid.uuid4()), "http_client": client, "provider": provider}}
+            cfg = {"configurable": {"thread_id": str(uuid.uuid4()), "http_client": client, "provider": provider, "tier": tier}}
             state = await graph.ainvoke(new_state(t["text"], version), cfg)
             if pending_interrupt(state):
                 state = await graph.ainvoke(Command(resume=REJECT), cfg)

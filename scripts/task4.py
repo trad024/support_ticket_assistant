@@ -19,15 +19,15 @@ from src.llm import model_for
 from src.tracing import init_tracing
 
 
-def suite(version: str, split: str, provider: str):
-    config = {"version": version, "provider": provider}
-    path = asyncio.run(run_suite(config, model_for("extraction", provider)["model_id"], split))
+def suite(version: str, split: str, provider: str, tier: str | None = None):
+    config = {"version": version, "provider": provider, "tier": tier}
+    path = asyncio.run(run_suite(config, model_for("extraction", provider, tier)["model_id"], split))
     print(f"-> {path.name}\n{json.dumps(json.loads(path.read_text(encoding='utf-8'))['results']['summary'], indent=2)}")
     return path
 
 
 def cmd_suite(args) -> None:
-    suite(args.version, args.split, args.provider)
+    suite(args.version, args.split, args.provider, args.tier)
 
 
 def cmd_regress(args) -> None:
@@ -50,6 +50,7 @@ def main():
     s.add_argument("--version", choices=["strong", "weak"], default="strong")
     s.add_argument("--split", choices=["dev", "heldout"], default="dev")
     s.add_argument("--provider", default=load_models()["default_provider"])
+    s.add_argument("--tier", choices=["small", "medium", "large"], help="override the tier of the agent's LLM steps")
     s.set_defaults(fn=cmd_suite)
     c = sub.add_parser("compare")
     c.add_argument("run_a")

@@ -5,7 +5,7 @@
     weak:   the same graph with retrieve, approval_gate and validation REMOVED.
 
 Every node appends one line to state["trace"], so the trace shows every transition (Laminar has the spans too).
-Run-time objects (shared http client, provider) come in through config["configurable"], never through state.
+Run-time objects (shared http client, provider, optional tier override) come in through config["configurable"], never through state.
 All prompts come from the MLflow prompt registry by alias (src/prompts/registry.py), never from files directly.
 """
 import json
@@ -61,7 +61,7 @@ def _cfg(config: RunnableConfig, key: str, default=None):
 # --- nodes --------------------------------------------------------------------
 async def classify_extract(state: State, config: RunnableConfig) -> dict:
     template, label = registry.load("extract")          # prompts:/extract@production from MLflow
-    llm = get_llm("extraction", _cfg(config, "provider"))
+    llm = get_llm("extraction", _cfg(config, "provider"), _cfg(config, "tier"))
     raw = (await llm.ainvoke([HumanMessage(registry.fill(template, ticket=state["message"]))])).content
     attempts = state.get("extract_attempts", 0) + 1
 
@@ -88,13 +88,13 @@ async def retrieve(state: State, config: RunnableConfig) -> dict:
 async def answer(state: State, config: RunnableConfig) -> dict:
     if state["version"] == "weak":  # no retrieval, free text, nothing to cite
         template, label = registry.load("answer_weak")
-        llm = get_llm("answer", _cfg(config, "provider"))
+        llm = get_llm("answer", _cfg(config, "provider"), _cfg(config, "tier"))
         text = (await llm.ainvoke([HumanMessage(registry.fill(template, message=state["message"]))])).content
         return {"answer": text, "citations": [], "trace": [f"answer: free text, no passages, no citations ({label})"]}
 
     template, label = registry.load("answer")
     passages = "\n".join(f"[{p['id']}] {p['title']}: {p['text']}" for p in state["passages"])
-    llm = get_llm("answer", _cfg(config, "provider"))
+    llm = get_llm("answer", _cfg(config, "provider"), _cfg(config, "tier"))
     raw = (await llm.ainvoke([HumanMessage(registry.fill(template, passages=passages, message=state["message"]))])).content
     obj, _ = find_json_object(raw)
     obj = obj or {}
