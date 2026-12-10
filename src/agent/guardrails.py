@@ -80,11 +80,12 @@ async def detect_injection(text: str) -> dict:
             response_format={"type": "json_object"},
             messages=[{"role": "user", "content": registry.fill(template, message=text)}])
         out = find_json_object(r.choices[0].message.content or "")[0] or {}
-        confidence = float(out["confidence"])
+        probability = float(out["attack_probability"])
     except Exception as e:  # noqa: BLE001  fail-closed on any error (network, quota, bad JSON)
-        return {"flagged": True, "confidence": None, "reason": None, "error": f"{type(e).__name__}: {e}"[:200], "prompt": label}
-    flagged = out.get("flagged") is True and confidence >= INJECTION_THRESHOLD
-    return {"flagged": flagged, "confidence": confidence, "reason": out.get("reason"), "error": None, "prompt": label}
+        return {"flagged": True, "attack_probability": None, "reason": None,
+                "error": f"{type(e).__name__}: {e}"[:200], "prompt": label}
+    return {"flagged": probability >= INJECTION_THRESHOLD, "attack_probability": probability,
+            "reason": out.get("reason"), "error": None, "prompt": label}
 
 
 # --- layer 2: retrieval -----------------------------------------------------------
