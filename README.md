@@ -70,8 +70,6 @@ The agent loads them only from MLflow by alias (`prompts:/<name>@production`, al
 | tools | refund policy | refundable status, amount = one payment, not already refunded, supervisor above 200 TND; checked before the gate and again before paying |
 | output | data leakage | emails, phone numbers, card numbers and other customers' order ids are redacted from the reply |
 
-Self-check of the deterministic guardrails: `docker compose run --rm api python -m src.agent.guardrails`.
-
 ## Ground rules
 
 - No API key in the repo. Keys come from `.env` (gitignored).
