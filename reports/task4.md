@@ -101,7 +101,19 @@ I score them by hand first. Only then does the judge run (`python -m scripts.tas
 
 | Rubric | Kappa | Agreement | What changed | Run file |
 |---|---|---|---|---|
-| v1 | _pending: hand scores not filled yet_ | | first version | |
+| v1 | **0.857** | 28/30 | first version | `20261210-120745_calibration_9b28fa` |
+
+Kappa 0.857 is above 0.6, so v1 is kept and no revision was needed.
+
+**The 2 disagreements** (both strong answers I passed and the judge failed):
+- item 8 (d017): the answer says "call 1200". The judge flagged it as invented, because 1200 is not in the reference passage faq-07 (it is in other FAQ passages).
+- item 29 (d040): the judge said the conclusion ("paying yesterday does not prevent the suspension") is not stated in faq-03.
+
+In both cases the judge is **stricter** than me on "no invented facts". It reads the rule literally, and I let small reasonable additions pass.
+
+**Caveat: easy cases inflate kappa.** All 15 weak answers failed for both raters: they cite nothing, so they are easy to fail.
+On the 15 strong answers alone, agreement is 13/15 and kappa is **0.667** (computed from the same run file: I passed 12, the judge passed 10).
+That is still above 0.6, but closer to it. The hard part of judging is the strong answers.
 
 ## 6. Judge position bias
 

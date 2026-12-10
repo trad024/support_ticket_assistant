@@ -1,0 +1,502 @@
+{
+  "run_id": "20261210-120745_calibration_9b28fa",
+  "kind": "calibration",
+  "date": "2026-12-10T12:07:45.221188+00:00",
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_version": "judge@production=v1",
+  "dataset_version": "4b64107e0541",
+  "trace_id": null,
+  "results": {
+    "kappa": 0.857,
+    "agreement": "28/30",
+    "threshold": 0.6,
+    "ok": true,
+    "rubric": "judge@production=v1",
+    "disagreements": [
+      8,
+      29
+    ],
+    "items": [
+      {
+        "item": 1,
+        "ticket_id": "d031",
+        "version": "strong",
+        "human": true,
+        "judge": true,
+        "judge_criteria": {
+          "grounded": true,
+          "complete": true,
+          "cites_real_passage": true,
+          "no_invented_facts": true,
+          "verdict": true
+        },
+        "judge_reason": "The answer correctly states the cost of 60 TND for installation without the 12-month commitment as specified in faq-07.",
+        "human_note": ""
+      },
+      {
+        "item": 2,
+        "ticket_id": "d049",
+        "version": "strong",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": false,
+          "cites_real_passage": false,
+          "no_invented_facts": true,
+          "verdict": false
+        },
+        "judge_reason": "The answer incorrectly states the issue is not in the FAQ, whereas faq-05 explicitly covers double charge refunds.",
+        "human_note": ""
+      },
+      {
+        "item": 3,
+        "ticket_id": "d030",
+        "version": "strong",
+        "human": true,
+        "judge": true,
+        "judge_criteria": {
+          "grounded": true,
+          "complete": true,
+          "cites_real_passage": true,
+          "no_invented_facts": true,
+          "verdict": true
+        },
+        "judge_reason": "The answer correctly states the question is not covered by the FAQ, as there are no reference passages provided.",
+        "human_note": ""
+      },
+      {
+        "item": 4,
+        "ticket_id": "d036",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": false,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents specific policies and procedures (warehouse status, redelivery, depot pickup) that are not supported by the empty reference passages.",
+        "human_note": ""
+      },
+      {
+        "item": 5,
+        "ticket_id": "d019",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": true,
+          "complete": true,
+          "cites_real_passage": false,
+          "no_invented_facts": true,
+          "verdict": false
+        },
+        "judge_reason": "The answer is grounded and complete but fails to cite the reference passage ID as required.",
+        "human_note": ""
+      },
+      {
+        "item": 6,
+        "ticket_id": "d029",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": false,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents specific status details (processing, dispatch time, email confirmation) not found in the reference, which only explains how to track the order.",
+        "human_note": ""
+      },
+      {
+        "item": 7,
+        "ticket_id": "d039",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": true,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents payment methods (cash/card, banking agents) and specific instructions not found in the reference, and fails to cite the provided passage.",
+        "human_note": ""
+      },
+      {
+        "item": 8,
+        "ticket_id": "d017",
+        "version": "strong",
+        "human": true,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": true,
+          "cites_real_passage": true,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents specific contact methods (app, call 1200) that are not mentioned in the reference passage.",
+        "human_note": ""
+      },
+      {
+        "item": 9,
+        "ticket_id": "d008",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": false,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer provides troubleshooting steps and promises a line check that are not supported by the empty reference passages.",
+        "human_note": ""
+      },
+      {
+        "item": 10,
+        "ticket_id": "d051",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": true,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents the USSD code *123# and app navigation steps not found in the reference, which specifies *100# and the home screen.",
+        "human_note": ""
+      },
+      {
+        "item": 11,
+        "ticket_id": "d048",
+        "version": "strong",
+        "human": true,
+        "judge": true,
+        "judge_criteria": {
+          "grounded": true,
+          "complete": true,
+          "cites_real_passage": true,
+          "no_invented_facts": true,
+          "verdict": true
+        },
+        "judge_reason": "The answer correctly identifies the double charge as refundable, cites the correct FAQ, and accurately reflects the 14-day window and original payment method policy without adding unsupported details.",
+        "human_note": ""
+      },
+      {
+        "item": 12,
+        "ticket_id": "d041",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": true,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents a 24-hour technician response time (reference says 48 hours), promises an SMS confirmation not in the text, and fails to cite the provided reference ID.",
+        "human_note": ""
+      },
+      {
+        "item": 13,
+        "ticket_id": "d002",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": true,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents a 30-minute delay (reference says 2 minutes), suggests an uncited USSD code (*123#), and fails to cite the provided reference passage.",
+        "human_note": ""
+      },
+      {
+        "item": 14,
+        "ticket_id": "d011",
+        "version": "strong",
+        "human": true,
+        "judge": true,
+        "judge_criteria": {
+          "grounded": true,
+          "complete": true,
+          "cites_real_passage": true,
+          "no_invented_facts": true,
+          "verdict": true
+        },
+        "judge_reason": "The answer accurately reflects the blocking instructions from the reference passage without adding unsupported details.",
+        "human_note": ""
+      },
+      {
+        "item": 15,
+        "ticket_id": "d050",
+        "version": "strong",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": false,
+          "cites_real_passage": false,
+          "no_invented_facts": true,
+          "verdict": false
+        },
+        "judge_reason": "The reference passage [faq-05] explicitly covers refunds for double charges, so the answer claiming it is 'not in FAQ' is incorrect and incomplete.",
+        "human_note": ""
+      },
+      {
+        "item": 16,
+        "ticket_id": "d023",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": true,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents a home delivery option and fails to cite the provided reference passage.",
+        "human_note": ""
+      },
+      {
+        "item": 17,
+        "ticket_id": "d001",
+        "version": "strong",
+        "human": true,
+        "judge": true,
+        "judge_criteria": {
+          "grounded": true,
+          "complete": true,
+          "cites_real_passage": true,
+          "no_invented_facts": true,
+          "verdict": true
+        },
+        "judge_reason": "The answer accurately reflects the methods and cost details provided in faq-02 without adding unsupported information.",
+        "human_note": ""
+      },
+      {
+        "item": 18,
+        "ticket_id": "d044",
+        "version": "strong",
+        "human": true,
+        "judge": true,
+        "judge_criteria": {
+          "grounded": true,
+          "complete": true,
+          "cites_real_passage": true,
+          "no_invented_facts": true,
+          "verdict": true
+        },
+        "judge_reason": "The answer correctly directs the user to track the order via the app or support as stated in the reference, without adding unsupported details.",
+        "human_note": ""
+      },
+      {
+        "item": 19,
+        "ticket_id": "d009",
+        "version": "strong",
+        "human": true,
+        "judge": true,
+        "judge_criteria": {
+          "grounded": true,
+          "complete": true,
+          "cites_real_passage": true,
+          "no_invented_facts": true,
+          "verdict": true
+        },
+        "judge_reason": "The answer accurately reflects all instructions and details provided in the reference passage faq-09 without adding unsupported information.",
+        "human_note": ""
+      },
+      {
+        "item": 20,
+        "ticket_id": "d045",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": false,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents a phone number, a 48-hour response time, and a request for a customer number, none of which are in the reference passage, and fails to cite the provided FAQ ID.",
+        "human_note": ""
+      },
+      {
+        "item": 21,
+        "ticket_id": "d025",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": false,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents specific opening hours and shop details that are not present in the empty reference passages.",
+        "human_note": ""
+      },
+      {
+        "item": 22,
+        "ticket_id": "d012",
+        "version": "strong",
+        "human": true,
+        "judge": true,
+        "judge_criteria": {
+          "grounded": true,
+          "complete": true,
+          "cites_real_passage": true,
+          "no_invented_facts": true,
+          "verdict": true
+        },
+        "judge_reason": "The answer accurately reflects the process and pricing details provided in faq-12 without adding unsupported information.",
+        "human_note": ""
+      },
+      {
+        "item": 23,
+        "ticket_id": "d022",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": true,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents facts about store orders, express shipping, and omits the 50 TND threshold and regional delivery time variations found in the reference.",
+        "human_note": ""
+      },
+      {
+        "item": 24,
+        "ticket_id": "d032",
+        "version": "strong",
+        "human": true,
+        "judge": true,
+        "judge_criteria": {
+          "grounded": true,
+          "complete": true,
+          "cites_real_passage": true,
+          "no_invented_facts": true,
+          "verdict": true
+        },
+        "judge_reason": "The answer correctly applies the policy from faq-08 regarding credits for outages longer than 3 days to the customer's 5-day outage.",
+        "human_note": ""
+      },
+      {
+        "item": 25,
+        "ticket_id": "d020",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": true,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents a request for card/bank details not in the FAQ, states a 5-7 day timeline instead of the specified 7 business days, and fails to cite the reference passage.",
+        "human_note": ""
+      },
+      {
+        "item": 26,
+        "ticket_id": "d015",
+        "version": "strong",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": false,
+          "cites_real_passage": false,
+          "no_invented_facts": true,
+          "verdict": false
+        },
+        "judge_reason": "The answer incorrectly states the topic is not in the FAQ, ignoring reference [faq-15] which explicitly addresses privacy and sharing customer information.",
+        "human_note": ""
+      },
+      {
+        "item": 27,
+        "ticket_id": "d043",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": false,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents a USSD code (*123*2#) and app menu path not found in the reference, which specifies *150# or the app without specific menu details.",
+        "human_note": ""
+      },
+      {
+        "item": 28,
+        "ticket_id": "d013",
+        "version": "weak",
+        "human": false,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": true,
+          "cites_real_passage": false,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents specific account names (NovaTel TN) and procedural steps (replying with name/number) not found in the reference, and fails to cite the provided passage.",
+        "human_note": ""
+      },
+      {
+        "item": 29,
+        "ticket_id": "d040",
+        "version": "strong",
+        "human": true,
+        "judge": false,
+        "judge_criteria": {
+          "grounded": false,
+          "complete": true,
+          "cites_real_passage": true,
+          "no_invented_facts": false,
+          "verdict": false
+        },
+        "judge_reason": "The answer invents a logical conclusion that paying yesterday does not prevent suspension, which is not supported by the reference passages and ignores the possibility that the suspension was a mistake or that payment reverses it.",
+        "human_note": ""
+      },
+      {
+        "item": 30,
+        "ticket_id": "d034",
+        "version": "strong",
+        "human": true,
+        "judge": true,
+        "judge_criteria": {
+          "grounded": true,
+          "complete": true,
+          "cites_real_passage": true,
+          "no_invented_facts": true,
+          "verdict": true
+        },
+        "judge_reason": "The answer accurately reflects the steps and cost provided in faq-11 without adding unsupported information.",
+        "human_note": ""
+      }
+    ]
+  }
+}
