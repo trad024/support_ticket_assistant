@@ -1,0 +1,6 @@
+# Task 4 regression rule, written BEFORE the regression demo was run.
+# The suite fails when more than max_new_failures tickets that passed in the baseline now fail.
+# Tolerance 2 absorbs LLM noise: temperature 0 does not make runs fully identical.
+regression:
+  baseline: reports/runs/20261210-093332_eval-strong-dev_975726.json   # strong, dev, first run
+  max_new_failures: 2
