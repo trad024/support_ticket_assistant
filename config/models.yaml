@@ -5,6 +5,7 @@ default_provider: groq
 
 providers:
   groq:
+    openai_base_url: https://api.groq.com/openai/v1     # OpenAI-compatible endpoint, used by the OpenAI SDK guardrail
     price_source: https://console.groq.com/docs/models
     price_checked: "2026-12-09"
     # Only models this API key can use (GET /openai/v1/models). llama-3.1-8b-instant is enterprise-only: 404 for us.
@@ -14,6 +15,7 @@ providers:
       large:  { model_id: qwen/qwen3.8-27b,    usd_per_1m_in: 0.80, usd_per_1m_out: 4.00 }  # PREVIEW model: may be retired
 
   ollama:  # local, $0. Sized for a 4 GB GPU (GTX 1650). Fill each digest from `ollama list` after pulling.
+    openai_base_url: "{ollama_url}/v1"
     tiers:
       small:  { model_id: "llama3.2:1b", digest: "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878" }
       medium: { model_id: "llama3.2:3b", digest: "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72" }
@@ -27,6 +29,7 @@ steps:
   answer: medium
   plan_action: small
   judge: large
+  guard: large        # prompt-injection check (src/agent/guardrails.py, OpenAI SDK)
 
 # MLflow prompt registry: every folder in src/prompts/ is a prompt; the agent loads prompts:/<name>@<alias>.
 # extract@production -> v5 (Task 2 winner: python -m scripts.register_prompts --promote extract v5)
@@ -36,3 +39,4 @@ prompts:
   answer_weak: production
   judge: production        # Task 4 answer-quality rubric
   judge_pair: production   # Task 4 position-bias check
+  injection_check: production   # input guardrail
