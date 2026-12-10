@@ -18,12 +18,12 @@ class AgentService:
         self.client = client
         self.provider = provider
         self.graphs = {"strong": agent.build_graph(strong=True), "weak": agent.build_graph(strong=False)}
-        self.threads: dict[str, str] = {}   # thread_id -> version
+        self.threads: dict[str, tuple[str, str]] = {}   # thread_id -> (version, customer_id)
         # ponytail: one lock for all approvals; per-thread locks if approval traffic ever matters
         self._approval_lock = asyncio.Lock()
 
-    def _cfg(self, thread_id: str | None = None) -> dict:
-        return {"configurable": {"thread_id": thread_id or str(uuid.uuid4()),
+    def _cfg(self, thread_id: str | None = None, customer_id: str | None = None) -> dict:
+        return {"configurable": {"thread_id": thread_id or str(uuid.uuid4()), "customer_id": customer_id,
                                  "http_client": self.client, "provider": self.provider}}
 
     async def extract(self, text: str) -> dict:
@@ -36,17 +36,18 @@ class AgentService:
         out = await agent.answer(state, self._cfg())
         return {"answer": out["answer"], "citations": out["citations"], "passages": state["passages"]}
 
-    async def process_ticket(self, message: str, version: str) -> dict:
+    async def process_ticket(self, message: str, version: str, customer_id: str) -> dict:
         thread_id = str(uuid.uuid4())
-        self.threads[thread_id] = version
-        out = await self.graphs[version].ainvoke(agent.new_state(message, version), self._cfg(thread_id))
+        self.threads[thread_id] = (version, customer_id)
+        out = await self.graphs[version].ainvoke(agent.new_state(message, version), self._cfg(thread_id, customer_id))
         return self._result(thread_id, out)
 
     async def approve(self, thread_id: str, decision: dict) -> dict:
         """Idempotent: once a thread has finished, repeating the call returns the stored result, never pays twice."""
         if thread_id not in self.threads:
             raise ThreadNotFound(thread_id)
-        graph, cfg = self.graphs[self.threads[thread_id]], self._cfg(thread_id)
+        version, customer_id = self.threads[thread_id]
+        graph, cfg = self.graphs[version], self._cfg(thread_id, customer_id)
         async with self._approval_lock:
             snapshot = await graph.aget_state(cfg)
             if not snapshot.next:                          # already finished: no second resume

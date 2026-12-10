@@ -19,6 +19,7 @@ from pydantic import ValidationError
 
 from src.agent.graph import NOT_IN_FAQ, build_graph, new_state, pending_interrupt
 from src.agent.schemas import Ticket
+from src.agent.tools import ORDERS
 from src.data import DATA, load_tickets
 from src.eval.metrics import bootstrap_ci, paired_bootstrap
 from src.http_client import make_http_client
@@ -28,6 +29,12 @@ from src.runs import dataset_version, save_run
 
 FIELDS = ("category", "urgency", "product", "requested_action")
 REJECT = {"approved": False, "reviewer": "eval-harness", "role": "agent"}
+DEFAULT_CUSTOMER = "C-1001"
+
+
+def customer_for(ticket: dict) -> str:
+    """The logged-in customer for a ticket: the owner of its order, as the backend would know from the session."""
+    return ORDERS.get(ticket.get("order_id") or "", {}).get("customer_id", DEFAULT_CUSTOMER)
 
 
 def check(ticket: dict, state: dict) -> dict[str, bool]:
@@ -60,7 +67,8 @@ async def run_suite(config: dict, model_id: str, split: str) -> Path:
     cases = []
     async with make_http_client() as client:
         for t in tickets:
-            cfg = {"configurable": {"thread_id": str(uuid.uuid4()), "http_client": client, "provider": provider, "tier": tier}}
+            cfg = {"configurable": {"thread_id": str(uuid.uuid4()), "http_client": client, "provider": provider, "tier": tier,
+                                    "customer_id": customer_for(t)}}
             state = await graph.ainvoke(new_state(t["text"], version), cfg)
             if pending_interrupt(state):
                 state = await graph.ainvoke(Command(resume=REJECT), cfg)

@@ -41,7 +41,7 @@ class TicketRequest(BaseModel):
 
 class TicketResponse(BaseModel):
     thread_id: str
-    status: str = Field(description="answered | needs_human | pending_approval | refund_issued | refund_rejected")
+    status: str = Field(description="answered | blocked | needs_human | pending_approval | refund_issued | refund_rejected | refund_denied")
     response: dict | None = Field(None, description="final structured response (absent while pending approval)")
     approval_request: dict | None = Field(None, description="what the reviewer must decide (only when pending)")
     trace: list[str]

@@ -42,7 +42,8 @@ def ask_human(request: dict, args) -> dict:
 
 @observe(name="agent-run")
 async def run_one(graph, version: str, message: str, provider: str, client, args) -> dict:
-    cfg = {"configurable": {"thread_id": str(uuid.uuid4()), "http_client": client, "provider": provider}}
+    cfg = {"configurable": {"thread_id": str(uuid.uuid4()), "http_client": client, "provider": provider,
+                            "customer_id": args.customer}}
     out = await graph.ainvoke(new_state(message, version), cfg)
     if request := pending_interrupt(out):
         out = await graph.ainvoke(Command(resume=ask_human(request, args)), cfg)
@@ -75,4 +76,5 @@ if __name__ == "__main__":
     ap.add_argument("--decision", choices=["ask", "approve", "reject"], default="ask")
     ap.add_argument("--reviewer", default="")
     ap.add_argument("--role", choices=["agent", "supervisor"], default="agent")
+    ap.add_argument("--customer", default="C-1001", help="the logged-in customer (stands in for authentication)")
     asyncio.run(main(ap.parse_args()))

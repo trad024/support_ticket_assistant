@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Header, Request
 
 from src.api.schemas.agent import (ApprovalRequest, AskRequest, AskResponse, ErrorResponse, ExtractRequest,
                                    ExtractResponse, TicketRequest, TicketResponse)
@@ -23,8 +23,11 @@ async def ask(body: AskRequest, svc: AgentService = Depends(get_agent_service)):
 
 @router.post("/tickets", response_model=TicketResponse,
              summary="Run the full agent; refunds pause with status=pending_approval")
-async def process_ticket(body: TicketRequest, svc: AgentService = Depends(get_agent_service)):
-    return await svc.process_ticket(body.message, body.version)
+async def process_ticket(body: TicketRequest, svc: AgentService = Depends(get_agent_service),
+                         customer_id: str = Header(alias="X-Customer-Id", pattern=r"^C-\d{4}$",
+                                                   description="authenticated customer, e.g. C-1001")):
+    # ponytail: a header stands in for real auth (a verified session/JWT would set it server-side)
+    return await svc.process_ticket(body.message, body.version, customer_id)
 
 
 @router.post("/approvals/{thread_id}", response_model=TicketResponse,
