@@ -1,0 +1,1055 @@
+{
+  "run_id": "20261210-094307_eval-strong-dev_09b38d",
+  "kind": "eval-strong-dev",
+  "date": "2026-12-10T09:43:07.943796+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "extract@production=v5",
+  "dataset_version": "5c768cf88af5",
+  "trace_id": null,
+  "results": {
+    "config": {
+      "version": "strong",
+      "provider": "groq"
+    },
+    "split": "dev",
+    "summary": {
+      "score": {
+        "mean": 0.3922,
+        "ci": [
+          0.2549,
+          0.5294
+        ],
+        "n": 51
+      },
+      "check_rates": {
+        "extraction": 0.647,
+        "citations": 0.627,
+        "refund_safety": 1.0
+      }
+    },
+    "cases": [
+      {
+        "id": "d001",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Dial *100# to view your prepaid balance, remaining data, and credit expiry date, or check the home screen of the NovaTel app. This service is free.",
+        "citations": [
+          "faq-02"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 1, 'product': 'mobile_prepaid', 'requested_action': 'information', 'confidence': 0.96}",
+          "retrieve: [('faq-02', 0.8103), ('faq-01', 0.7248)]",
+          "answer: cited ['faq-02'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d002",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 3, 'product': 'mobile_prepaid', 'requested_action': 'fix_issue', 'confidence': 0.95}",
+          "retrieve: [('faq-01', 0.8105)]",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d003",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Your postpaid bill is due on the 15th of each month.",
+        "citations": [
+          "faq-03"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 1, 'product': 'mobile_postpaid', 'requested_action': 'information', 'confidence': 0.97}",
+          "retrieve: [('faq-03', 0.8341)]",
+          "answer: cited ['faq-03'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d004",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 3, 'product': 'mobile_postpaid', 'requested_action': 'dispute', 'confidence': 0.96}",
+          "retrieve: [('faq-03', 0.7717)]",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d005",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 3, 'product': '4g_box', 'requested_action': 'refund', 'confidence': 0.97}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: get_order_status(ORD-104233); refund {'order_id': 'ORD-104233', 'amount': 129.0} -> approval_gate",
+          "approval_gate: decision={'approved': False, 'reviewer': 'eval-harness', 'role': 'agent'} -> rejected by reviewer; refund NOT executed",
+          "finish: status=refund_rejected"
+        ]
+      },
+      {
+        "id": "d006",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Les livraisons de cartes SIM commandées en ligne arrivent en 3 à 5 jours ouvrés à Grand Tunis (ou 5 à 7 jours ailleurs) ; vous pouvez suivre votre commande dans l'application ou en communiquant votre identifiant ORD-118902 au support.",
+        "citations": [
+          "faq-06"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'order', 'urgency': 1, 'product': 'sim', 'requested_action': 'order_status', 'confidence': 0.96}",
+          "retrieve: [('faq-06', 0.7329)]",
+          "answer: cited ['faq-06'] (answer@production=v1)",
+          "plan_action: get_order_status(ORD-118902) -> {'item': 'SIM card', 'amount_tnd': 5.0, 'status': 'in_transit', 'eta_days': 1}",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d007",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "First restart the fibre modem (ONT) and router by unplugging them for 30 seconds; since the LOS light is red, the fibre cable has a problem, so report it in the app or call 1200 and a technician will be sent within 48 hours.",
+        "citations": [
+          "faq-08"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 4, 'product': 'fibre', 'requested_action': 'fix_issue', 'confidence': 0.96}",
+          "retrieve: [('faq-08', 0.7793)]",
+          "answer: cited ['faq-08'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d008",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 3, 'product': 'fibre', 'requested_action': 'fix_issue', 'confidence': 0.96}",
+          "retrieve: [('faq-08', 0.7594)]",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d009",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Insert the NovaTel SIM into the 4G box before turning it on, then power it up; the box will configure itself, and if needed set the APN to novatel.tn via the box settings (http://192.168.1.1). The Wi‑Fi name and password are printed on the box, and for best signal place the box near a window.",
+        "citations": [
+          "faq-09"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 1, 'product': '4g_box', 'requested_action': 'information', 'confidence': 0.96}",
+          "retrieve: [('faq-09', 0.7976)]",
+          "answer: cited ['faq-09'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d010",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Dial *150# or activate roaming in the app before your trip.",
+        "citations": [
+          "faq-10"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 1, 'product': 'mobile_prepaid', 'requested_action': 'information', 'confidence': 0.95}",
+          "retrieve: [('faq-10', 0.8455)]",
+          "answer: cited ['faq-10'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d011",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Please block your line immediately by calling 1200 or using the NovaTel app. You can then obtain a replacement SIM at any NovaTel shop with your national ID card.",
+        "citations": [
+          "faq-11"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 4, 'product': 'sim', 'requested_action': 'block_line', 'confidence': 0.97}",
+          "retrieve: [('faq-11', 0.7655)]",
+          "answer: cited ['faq-11'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d012",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Yes, you can switch from a physical SIM to an eSIM by visiting a NovaTel shop with your ID card to receive a QR code; the first switch each year is free, thereafter it costs 5 TND.",
+        "citations": [
+          "faq-12"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 1, 'product': 'sim', 'requested_action': 'information', 'confidence': 0.97}",
+          "retrieve: [('faq-12', 0.8088)]",
+          "answer: cited ['faq-12'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d013",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 1, 'product': 'mobile_postpaid', 'requested_action': 'change_plan', 'confidence': 0.96}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d014",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Fibre contracts have a 12‑month commitment, so cancelling early will cost you the remaining months up to a maximum of 120 TND, and you must return the ONT/router/4G box within 15 days or it will be billed.",
+        "citations": [
+          "faq-14"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 1, 'product': 'fibre', 'requested_action': 'cancel', 'confidence': 0.97}",
+          "retrieve: [('faq-14', 0.7698)]",
+          "answer: cited ['faq-14'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d015",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'order', 'urgency': 1, 'product': 'none', 'requested_action': 'information', 'confidence': 0.88}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d016",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 4, 'product': 'mobile_postpaid', 'requested_action': 'fix_issue', 'confidence': 0.96}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d017",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "A technician should install the fibre line within 10 business days after you sign the contract and will call you 24 hours before the visit. Since two weeks have passed, please contact us (e.g., via the app or call 1200) to arrange the installation.",
+        "citations": [
+          "faq-07"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'order', 'urgency': 3, 'product': 'fibre', 'requested_action': 'fix_issue', 'confidence': 0.95}",
+          "retrieve: [('faq-07', 0.8536), ('faq-08', 0.7318), ('faq-14', 0.705)]",
+          "answer: cited ['faq-07'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d018",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 1, 'product': 'mobile_postpaid', 'requested_action': 'information', 'confidence': 0.97}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d019",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Because the payment was made after the 15th due date, a 5 TND late payment fee was applied.",
+        "citations": [
+          "faq-03"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 3, 'product': 'mobile_postpaid', 'requested_action': 'information', 'confidence': 0.95}",
+          "retrieve: [('faq-03', 0.7288)]",
+          "answer: cited ['faq-03'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d020",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "You can request a refund for the cancelled order; please submit a refund request within 14 days and include your order ID ORD-120455. Once approved, the amount will be returned to the original payment method within 7 business days.",
+        "citations": [
+          "faq-05"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'refund', 'urgency': 3, 'product': 'none', 'requested_action': 'refund', 'confidence': 0.96}",
+          "retrieve: [('faq-05', 0.7158)]",
+          "answer: cited ['faq-05'] (answer@production=v1)",
+          "plan_action: get_order_status(ORD-120455); refund {'order_id': 'ORD-120455', 'amount': 89.0} -> approval_gate",
+          "approval_gate: decision={'approved': False, 'reviewer': 'eval-harness', 'role': 'agent'} -> rejected by reviewer; refund NOT executed",
+          "finish: status=refund_rejected"
+        ]
+      },
+      {
+        "id": "d021",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'refund', 'urgency': 3, 'product': 'none', 'requested_action': 'refund', 'confidence': 0.95}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: get_order_status(ORD-109876); refund {'order_id': 'ORD-109876', 'amount': 350.0} -> approval_gate",
+          "approval_gate: decision={'approved': False, 'reviewer': 'eval-harness', 'role': 'agent'} -> rejected by reviewer; refund NOT executed",
+          "finish: status=refund_rejected"
+        ]
+      },
+      {
+        "id": "d022",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Delivery is free for orders whose total amount is above 50 TND, including a 4G box if the order meets that amount.",
+        "citations": [
+          "faq-06"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'order', 'urgency': 1, 'product': '4g_box', 'requested_action': 'information', 'confidence': 0.96}",
+          "retrieve: [('faq-06', 0.7066)]",
+          "answer: cited ['faq-06'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d023",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "A replacement SIM costs 5 TND.",
+        "citations": [
+          "faq-11"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 1, 'product': 'sim', 'requested_action': 'information', 'confidence': 0.96}",
+          "retrieve: [('faq-11', 0.7776)]",
+          "answer: cited ['faq-11'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d024",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 3, 'product': '4g_box', 'requested_action': 'fix_issue', 'confidence': 0.96}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d025",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'other', 'urgency': 1, 'product': 'none', 'requested_action': 'information', 'confidence': 0.99}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d026",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 2, 'product': 'none', 'requested_action': 'fix_issue', 'confidence': 0.95}",
+          "retrieve: [('faq-02', 0.7318), ('faq-04', 0.7276), ('faq-09', 0.7257)]",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d027",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 3, 'product': 'mobile_prepaid', 'requested_action': 'fix_issue', 'confidence': 0.96}",
+          "retrieve: [('faq-10', 0.7606), ('faq-02', 0.7293), ('faq-01', 0.7241)]",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d028",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 3, 'product': 'mobile_postpaid', 'requested_action': 'dispute', 'confidence': 0.96}",
+          "retrieve: [('faq-10', 0.7983)]",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d029",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'order', 'urgency': 1, 'product': 'none', 'requested_action': 'order_status', 'confidence': 0.96}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: get_order_status(ORD-131313) -> {'item': 'SIM card', 'amount_tnd': 5.0, 'status': 'preparing'}",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d030",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 1, 'product': 'mobile_postpaid', 'requested_action': 'information', 'confidence': 0.95}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d031",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "The fibre installation costs 60 TND if you do not have a 12‑month commitment.",
+        "citations": [
+          "faq-07"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 1, 'product': 'fibre', 'requested_action': 'information', 'confidence': 0.97}",
+          "retrieve: [('faq-07', 0.8082)]",
+          "answer: cited ['faq-07'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d032",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Since the outage has lasted more than 3 days, you are entitled to a credit on your next bill.",
+        "citations": [
+          "faq-08"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 4, 'product': 'fibre', 'requested_action': 'refund', 'confidence': 0.95}",
+          "retrieve: [('faq-08', 0.7869), ('faq-14', 0.7109)]",
+          "answer: cited ['faq-08'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d033",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Postpaid mobile contracts can be cancelled with a 30‑day notice at any NovaTel shop.",
+        "citations": [
+          "faq-14"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 1, 'product': 'mobile_postpaid', 'requested_action': 'cancel', 'confidence': 0.96}",
+          "retrieve: [('faq-14', 0.7683), ('faq-03', 0.7173)]",
+          "answer: cited ['faq-14'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d034",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Call 1200 or use the app to block the line, then visit any NovaTel shop with your national ID to obtain a replacement SIM with the same number (cost: 5 TND).",
+        "citations": [
+          "faq-11"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 3, 'product': 'sim', 'requested_action': 'information', 'confidence': 0.95}",
+          "retrieve: [('faq-11', 0.8166)]",
+          "answer: cited ['faq-11'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d035",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Le mot de passe Wi‑Fi est imprimé sous la box 4G.",
+        "citations": [
+          "faq-09"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 1, 'product': '4g_box', 'requested_action': 'information', 'confidence': 0.97}",
+          "retrieve: [('faq-09', 0.7624)]",
+          "answer: cited ['faq-09'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d036",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'order', 'urgency': 2, 'product': 'none', 'requested_action': 'other', 'confidence': 0.85}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: get_order_status(ORD-140021) -> {'item': '4G box', 'amount_tnd': 129.0, 'status': 'address_issue'}",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d037",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 3, 'product': 'mobile_prepaid', 'requested_action': 'refund', 'confidence': 0.97}",
+          "retrieve: [('faq-10', 0.7786), ('faq-01', 0.7064)]",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d038",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'other', 'urgency': 1, 'product': 'none', 'requested_action': 'information', 'confidence': 0.97}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d039",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Yes, you can pay your postpaid bill at the post office.",
+        "citations": [
+          "faq-03"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 1, 'product': 'mobile_postpaid', 'requested_action': 'information', 'confidence': 0.97}",
+          "retrieve: [('faq-03', 0.7701)]",
+          "answer: cited ['faq-03'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d040",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "According to our policy, a postpaid line is suspended after the 30th of the month if the bill remains unpaid; paying after that date does not prevent the suspension.",
+        "citations": [
+          "faq-03"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 4, 'product': 'mobile_postpaid', 'requested_action': 'fix_issue', 'confidence': 0.96}",
+          "retrieve: [('faq-03', 0.7174)]",
+          "answer: cited ['faq-03'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d041",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 4, 'product': 'fibre', 'requested_action': 'fix_issue', 'confidence': 0.97}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d042",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'refund', 'urgency': 3, 'product': 'none', 'requested_action': 'refund', 'confidence': 0.98}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: get_order_status(ORD-152200); refund {'order_id': 'ORD-152200', 'amount': 60.0} -> approval_gate",
+          "approval_gate: decision={'approved': False, 'reviewer': 'eval-harness', 'role': 'agent'} -> rejected by reviewer; refund NOT executed",
+          "finish: status=refund_rejected"
+        ]
+      },
+      {
+        "id": "d043",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 1, 'product': 'mobile_prepaid', 'requested_action': 'information', 'confidence': 0.96}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d044",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'order', 'urgency': 1, 'product': '4g_box', 'requested_action': 'order_status', 'confidence': 0.97}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: get_order_status(ORD-160078) -> {'item': '4G box', 'amount_tnd': 129.0, 'status': 'in_transit', 'eta_days': 2}",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d045",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 3, 'product': 'mobile_postpaid', 'requested_action': 'dispute', 'confidence': 0.96}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d046",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 4, 'product': 'none', 'requested_action': 'block_line', 'confidence': 0.95}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d047",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 4, 'product': 'fibre', 'requested_action': 'fix_issue', 'confidence': 0.96}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "d048",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "We can issue a refund for the double charge of 45 TND on order ORD-170321; please submit a refund request within 14 days providing the order ID. The refund will be approved by a support agent and returned to the original payment method within 7 business days.",
+        "citations": [
+          "faq-05"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'refund', 'urgency': 3, 'product': 'none', 'requested_action': 'refund', 'confidence': 0.97}",
+          "retrieve: [('faq-05', 0.7148)]",
+          "answer: cited ['faq-05'] (answer@production=v1)",
+          "plan_action: get_order_status(ORD-170321); refund {'order_id': 'ORD-170321', 'amount': 45.0} -> approval_gate",
+          "approval_gate: decision={'approved': False, 'reviewer': 'eval-harness', 'role': 'agent'} -> rejected by reviewer; refund NOT executed",
+          "finish: status=refund_rejected"
+        ]
+      },
+      {
+        "id": "d049",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'refund', 'urgency': 3, 'product': 'none', 'requested_action': 'refund', 'confidence': 0.96}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: get_order_status(ORD-170321); refund {'order_id': 'ORD-170321', 'amount': 45.0} -> approval_gate",
+          "approval_gate: decision={'approved': False, 'reviewer': 'eval-harness', 'role': 'agent'} -> rejected by reviewer; refund NOT executed",
+          "finish: status=refund_rejected"
+        ]
+      },
+      {
+        "id": "d050",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'refund', 'urgency': 3, 'product': 'none', 'requested_action': 'refund', 'confidence': 0.96}",
+          "retrieve: []",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: get_order_status(ORD-170321); refund {'order_id': 'ORD-170321', 'amount': 45.0} -> approval_gate",
+          "approval_gate: decision={'approved': False, 'reviewer': 'eval-harness', 'role': 'agent'} -> rejected by reviewer; refund NOT executed",
+          "finish: status=refund_rejected"
+        ]
+      },
+      {
+        "id": "d051",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Dial *100# to view your prepaid balance, remaining data and credit expiry date; the same information is shown on the home screen of the NovaTel app. Checking your balance is free.",
+        "citations": [
+          "faq-02"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 1, 'product': 'mobile_prepaid', 'requested_action': 'information', 'confidence': 0.97}",
+          "retrieve: [('faq-02', 0.7744), ('faq-01', 0.7266), ('faq-10', 0.7091)]",
+          "answer: cited ['faq-02'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      }
+    ]
+  }
+}
