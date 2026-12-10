@@ -1,0 +1,46 @@
+{
+  "run_id": "20261209-142111_task1-context-groq_eb97a4",
+  "kind": "task1-context-groq",
+  "date": "2026-12-09T14:21:11.692567+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "extract/v1",
+  "dataset_version": "77aed8f63d17",
+  "trace_id": "f5c9ca5a-0031-29a6-c6fb-5d00e8350aa3",
+  "results": {
+    "steps": [
+      {
+        "copies": 1,
+        "chars": 3954,
+        "ok": true,
+        "input_tokens": 1007
+      },
+      {
+        "copies": 2,
+        "chars": 7860,
+        "ok": true,
+        "input_tokens": 1933
+      },
+      {
+        "copies": 4,
+        "chars": 15672,
+        "ok": true,
+        "input_tokens": 3785
+      },
+      {
+        "copies": 8,
+        "chars": 31296,
+        "ok": true,
+        "input_tokens": 7489
+      },
+      {
+        "copies": 16,
+        "chars": 62544,
+        "ok": false,
+        "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01kaa3m4ntetcr6vs0ra2prnxe` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15182, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      }
+    ],
+    "last_ok_tokens": 7489,
+    "failed": true,
+    "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01kaa3m4ntetcr6vs0ra2prnxe` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 15182, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  }
+}

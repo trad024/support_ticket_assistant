@@ -1,0 +1,22 @@
+{
+  "run_id": "20261209-142007_task1-tokens-groq_294c42",
+  "kind": "task1-tokens-groq",
+  "date": "2026-12-09T14:20:07.820283+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "extract/v1",
+  "dataset_version": "77aed8f63d17",
+  "trace_id": "7d8e0b17-0190-ab5e-71c6-ebd472ed20bf",
+  "results": {
+    "template_overhead": 71,
+    "tokens": {
+      "en": 23,
+      "fr": 29,
+      "derja": 31
+    },
+    "ratio_to_en": {
+      "en": 1.0,
+      "fr": 1.26,
+      "derja": 1.35
+    }
+  }
+}

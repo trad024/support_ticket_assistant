@@ -1,0 +1,43 @@
+{
+  "run_id": "20261209-142156_task1-sampling-groq_a4c677",
+  "kind": "task1-sampling-groq",
+  "date": "2026-12-09T14:21:56.713976+00:00",
+  "model_id": "openai/gpt-oss-120b",
+  "prompt_version": "extract/v1",
+  "dataset_version": "77aed8f63d17",
+  "trace_id": "76f80b9f-01ff-45f7-0da3-4f7939634767",
+  "results": {
+    "ticket_id": "d005",
+    "runs_per_setting": 10,
+    "t0.0": {
+      "distinct": 3,
+      "outputs": [
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.97\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```"
+      ]
+    },
+    "t1.0": {
+      "distinct": 5,
+      "outputs": [
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.98\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.97\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"normal\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.97\n}\n```",
+        "```json\n{\n  \"category\": \"billing\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund\",\n  \"confidence\": 0.96\n}\n```",
+        "```json\n{\n  \"category\": \"Billing / Duplicate Charge\",\n  \"urgency\": \"high\",\n  \"product\": \"4G box\",\n  \"requested_action\": \"refund duplicate charge\",\n  \"confidence\": 0.97\n}\n```"
+      ]
+    }
+  }
+}
