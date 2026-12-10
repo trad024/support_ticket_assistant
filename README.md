@@ -58,6 +58,20 @@ The agent loads them only from MLflow by alias (`prompts:/<name>@production`, al
 | POST | `/tickets` | full agent (`version: strong\|weak`); refunds return `pending_approval` + `thread_id` |
 | POST | `/approvals/{thread_id}` | human decision `{approved, reviewer, role}`; idempotent, never pays twice |
 
+## Guardrails (`src/agent/guardrails.py`, strong version only)
+
+| Layer | Guardrail | How |
+|---|---|---|
+| input | message validation | Pydantic: not empty, max 2000 chars; malformed order ids (`ORD-12345`) are refused |
+| input | prompt injection | LLM check with the **OpenAI SDK** (pinned `steps.guard` model via Groq's OpenAI-compatible API, prompt `src/prompts/injection_check/`). Flagged → answered from the FAQ only, no tools. Fail-closed |
+| retrieval | indirect injection | FAQ passages containing instructions are dropped and logged; tools are chosen by code, never by passages |
+| tools | arguments | strict Pydantic models (`ORD-######`, types, ranges, no extra fields) |
+| tools | ownership | an order is only visible to its owner; the customer id comes from the backend (`X-Customer-Id` header standing in for auth), never from the message or the LLM |
+| tools | refund policy | refundable status, amount = one payment, not already refunded, supervisor above 200 TND; checked before the gate and again before paying |
+| output | data leakage | emails, phone numbers, card numbers and other customers' order ids are redacted from the reply |
+
+Self-check of the deterministic guardrails: `docker compose run --rm api python -m src.agent.guardrails`.
+
 ## Ground rules
 
 - No API key in the repo. Keys come from `.env` (gitignored).
