@@ -40,6 +40,7 @@ log = logging.getLogger("safety")
 NOT_IN_FAQ = "not in FAQ"
 MAX_EXTRACT_ATTEMPTS = 2           # first try + one retry, then a human
 BLOCKED_REPLY = "Sorry, I can't process this request: {reason}."
+REFUND_DENIED_REPLY = "Sorry, I can't refund this: {reason}."
 ORDER_ID_IN_TEXT = re.compile(r"\bORD-\d{6}\b")
 
 
@@ -227,8 +228,8 @@ async def finish(state: State, config: RunnableConfig) -> dict:
             trace.append(f"output_guard: REDACTED {leaks}")
     if state.get("blocked"):
         status, answer_text = "blocked", BLOCKED_REPLY.format(reason=state["blocked"])
-    elif state.get("refund_denied"):
-        status = "refund_denied"
+    elif state.get("refund_denied"):   # the FAQ answer was written before the decision: replace it with the reason
+        status, answer_text = "refund_denied", REFUND_DENIED_REPLY.format(reason=state["refund_denied"])
     elif state.get("needs_human"):
         status = "needs_human"
     elif state.get("refund_result") and "refund_id" in state["refund_result"]:
