@@ -32,7 +32,11 @@ docker compose run --rm api python -m scripts.run_agent strong   # Task 3 "run-s
 docker compose run --rm api python -m scripts.run_agent weak     # Task 3 "run-weak"
 docker compose run --rm api python -m scripts.task1 --provider groq
 docker compose run --rm api python -m scripts.task2 --provider groq
+docker compose run --rm api python -m scripts.task4 suite --version strong --split dev   # Task 4 eval suite (MLflow: task4-eval)
+docker compose run --rm api python -m scripts.task4 regress                              # regression gate, exit 1 on failure
 ```
+
+`make run-strong`, `make run-weak` and `make eval` are aliases for these (see `Makefile`).
 
 ## Prompts (MLflow prompt registry)
 
