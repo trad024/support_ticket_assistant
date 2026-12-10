@@ -33,7 +33,7 @@ from src.agent.tools import get_order_status, issue_refund
 from src.llm import get_llm
 from src.prompts import registry
 from src.agent.guardrails import (SUPERVISOR_ABOVE_TND, Blocked, OrderArgs, check_args, check_owner, detect_injection,
-                                  leaked_data, refund_policy, scan_passage, validate_message)
+                                  redact, refund_policy, scan_passage, validate_message)
 
 log = logging.getLogger("safety")
 
@@ -221,9 +221,7 @@ async def approval_gate(state: State, config: RunnableConfig) -> dict:
 async def finish(state: State, config: RunnableConfig) -> dict:
     answer_text, trace = state.get("answer"), []
     if state["version"] == "strong" and answer_text:          # layer 4: output guard
-        leaks = leaked_data(answer_text, _cfg(config, "customer_id"))
-        for value in leaks:
-            answer_text = answer_text.replace(value, "[REDACTED]")
+        answer_text, leaks = redact(answer_text, _cfg(config, "customer_id"))
         if leaks:
             log.warning("output redacted: %s", leaks)
             trace.append(f"output_guard: REDACTED {leaks}")

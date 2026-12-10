@@ -29,10 +29,12 @@ class Passage(BaseModel):
 
 
 class AskResponse(BaseModel):
+    status: str = Field(description="answered | blocked")
+    restricted: bool = Field(description="prompt injection suspected (the reply is still FAQ-only)")
     answer: str
     citations: list[str]
     passages: list[Passage]
-    trace: list[str] = Field(default_factory=list, description="retrieve and answer steps, incl. dropped passages")
+    trace: list[str] = Field(default_factory=list, description="guardrail, retrieve and answer steps")
 
 
 class TicketRequest(BaseModel):

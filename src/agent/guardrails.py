@@ -140,6 +140,14 @@ def _luhn(digits: str) -> bool:
     return total % 10 == 0
 
 
+def redact(text: str, customer_id: str | None) -> tuple[str, list[str]]:
+    """(text with leaked values replaced by [REDACTED], the values found)."""
+    leaks = leaked_data(text, customer_id)
+    for value in leaks:
+        text = text.replace(value, "[REDACTED]")
+    return text, leaks
+
+
 def leaked_data(text: str, customer_id: str | None) -> list[str]:
     """What must not be in a reply: emails, phone numbers, card numbers, and order ids that are not this customer's.
     ponytail: regexes, not an NER model (kept the image small); misses names and free-form addresses."""
@@ -148,5 +156,5 @@ def leaked_data(text: str, customer_id: str | None) -> list[str]:
     found += [m.group(0) for m in CARD_LIKE.finditer(text) if _luhn(re.sub(r"\D", "", m.group(0)))]
     found += [o for o in ORDER_ID_IN_TEXT.findall(text)
               if ORDERS.get(o, {}).get("customer_id") not in (None, customer_id)]
-    return found
+    return list(dict.fromkeys(found))   # the same number can match two phone patterns
 

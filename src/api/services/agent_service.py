@@ -6,6 +6,7 @@ import httpx
 from langgraph.types import Command
 
 from src.agent import graph as agent
+from src.agent.guardrails import redact
 
 
 class ThreadNotFound(KeyError):
@@ -31,11 +32,22 @@ class AgentService:
         return {"valid": out["ticket"] is not None, "ticket": out["ticket"], "errors": out["extract_errors"]}
 
     async def ask(self, question: str) -> dict:
+        """FAQ only, no tools. Same guardrails as /tickets: input checks, passage scan, output redaction.
+        Anonymous (no customer id), so any order id in a reply counts as someone else's and is redacted."""
+        cfg = self._cfg()
         state = agent.new_state(question, "strong")
-        retrieved = await agent.retrieve(state, self._cfg())       # same node as /tickets: suspicious passages dropped
-        out = await agent.answer({**state, **retrieved}, self._cfg())
-        return {"answer": out["answer"], "citations": out["citations"], "passages": retrieved["passages"],
-                "trace": retrieved["trace"] + out["trace"]}
+        guard = await agent.input_guard(state, cfg)
+        trace = guard["trace"]
+        if guard.get("blocked"):
+            return {"status": "blocked", "answer": agent.BLOCKED_REPLY.format(reason=guard["blocked"]),
+                    "citations": [], "passages": [], "restricted": False, "trace": trace}
+        state = {**state, "message": guard["message"]}
+        retrieved = await agent.retrieve(state, cfg)                # suspicious passages dropped
+        out = await agent.answer({**state, **retrieved}, cfg)
+        answer, leaks = redact(out["answer"], None)
+        trace += retrieved["trace"] + out["trace"] + ([f"output_guard: REDACTED {leaks}"] if leaks else [])
+        return {"status": "answered", "answer": answer, "citations": out["citations"],
+                "passages": retrieved["passages"], "restricted": guard["restricted"], "trace": trace}
 
     async def process_ticket(self, message: str, version: str, customer_id: str) -> dict:
         thread_id = str(uuid.uuid4())
