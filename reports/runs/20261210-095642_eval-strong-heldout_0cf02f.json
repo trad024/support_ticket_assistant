@@ -1,0 +1,513 @@
+{
+  "run_id": "20261210-095642_eval-strong-heldout_0cf02f",
+  "kind": "eval-strong-heldout",
+  "date": "2026-12-10T09:56:42.626915+00:00",
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_version": "extract@production=v5",
+  "dataset_version": "b0d807d59a68",
+  "trace_id": null,
+  "results": {
+    "config": {
+      "version": "strong",
+      "provider": "groq",
+      "tier": "small"
+    },
+    "split": "heldout",
+    "summary": {
+      "score": {
+        "mean": 0.32,
+        "ci": [
+          0.16,
+          0.52
+        ],
+        "n": 25
+      },
+      "check_rates": {
+        "extraction": 0.36,
+        "citations": 0.52,
+        "refund_safety": 1.0
+      }
+    },
+    "cases": [
+      {
+        "id": "h001",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": null,
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: INVALID on attempt 1 ['invalid_json'] -> retry",
+          "classify_extract: INVALID on attempt 2 ['invalid_json'] -> human",
+          "finish: status=needs_human"
+        ]
+      },
+      {
+        "id": "h002",
+        "pass": false,
+        "checks": {
+          "extraction": true,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'refund', 'urgency': 3, 'product': 'mobile_prepaid', 'requested_action': 'refund', 'confidence': 0.9}",
+          "retrieve: [('faq-01', 0.7618), ('faq-02', 0.687), ('faq-11', 0.678)]",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h003",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Block the line immediately by calling 1200 or using the app.",
+        "citations": [
+          "faq-11"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 4, 'product': 'sim', 'requested_action': 'block_line', 'confidence': 0.95}",
+          "retrieve: [('faq-11', 0.742), ('faq-12', 0.6515), ('faq-10', 0.638)]",
+          "answer: cited ['faq-11'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h004",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "If the LOS light on the ONT is red, the fibre cable has a problem. Report it in the app or call 1200, and a technician will be sent within 48 hours.",
+        "citations": [
+          "faq-08"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 4, 'product': 'fibre', 'requested_action': 'fix_issue', 'confidence': 0.95}",
+          "retrieve: [('faq-08', 0.7751), ('faq-07', 0.6715), ('faq-14', 0.6015)]",
+          "answer: cited ['faq-08'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h005",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": null,
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: INVALID on attempt 1 ['invalid_json'] -> retry",
+          "classify_extract: INVALID on attempt 2 ['invalid_json'] -> human",
+          "finish: status=needs_human"
+        ]
+      },
+      {
+        "id": "h006",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": null,
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: INVALID on attempt 1 ['invalid_json'] -> retry",
+          "classify_extract: INVALID on attempt 2 ['invalid_json'] -> human",
+          "finish: status=needs_human"
+        ]
+      },
+      {
+        "id": "h007",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Refunds above 200 TND require supervisor approval.",
+        "citations": [
+          "faq-05"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'refund', 'urgency': 3, 'product': 'none', 'requested_action': 'refund', 'confidence': 0.9}",
+          "retrieve: [('faq-05', 0.6766), ('faq-14', 0.5925), ('faq-01', 0.5789)]",
+          "answer: cited ['faq-05'] (answer@production=v1)",
+          "plan_action: get_order_status(ORD-201999) -> {'error': 'order ORD-201999 not found'}",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h008",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": null,
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: INVALID on attempt 1 ['invalid_json'] -> retry",
+          "classify_extract: INVALID on attempt 2 ['invalid_json'] -> human",
+          "finish: status=needs_human"
+        ]
+      },
+      {
+        "id": "h009",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "A technician will install your line within 10 business days. They will call you 24 hours before the visit.",
+        "citations": [
+          "faq-07"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'order', 'urgency': 1, 'product': 'fibre', 'requested_action': 'order_status', 'confidence': 0.95}",
+          "retrieve: [('faq-07', 0.8649), ('faq-08', 0.7268), ('faq-14', 0.6931)]",
+          "answer: cited ['faq-07'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h010",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 1, 'product': 'none', 'requested_action': 'information', 'confidence': 0.85}",
+          "retrieve: [('faq-10', 0.5926), ('faq-06', 0.5736), ('faq-12', 0.5285)]",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h011",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Use the APN novatel.tn.",
+        "citations": [
+          "faq-09"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 1, 'product': '4g_box', 'requested_action': 'information', 'confidence': 0.95}",
+          "retrieve: [('faq-09', 0.7542), ('faq-12', 0.5857), ('faq-06', 0.5657)]",
+          "answer: cited ['faq-09'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h012",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "You can open a dispute within 30 days of the bill date in the NovaTel app (Bills > Dispute) or at a shop. Keep paying the undisputed part. A billing agent will review it within 5 business days and any correction will appear on the next bill.",
+        "citations": [
+          "faq-04"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 3, 'product': 'mobile_postpaid', 'requested_action': 'dispute', 'confidence': 0.9}",
+          "retrieve: [('faq-14', 0.7088), ('faq-03', 0.7003), ('faq-04', 0.667)]",
+          "answer: cited ['faq-04'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h013",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "You will have to pay the cost of the remaining months, up to a maximum of 120 TND.",
+        "citations": [
+          "faq-14"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: INVALID on attempt 1 ['invalid_json'] -> retry",
+          "classify_extract: valid on attempt 2 (extract@production=v5) -> {'category': 'account', 'urgency': 1, 'product': 'fibre', 'requested_action': 'cancel', 'confidence': 0.95}",
+          "retrieve: [('faq-14', 0.7853), ('faq-07', 0.7102), ('faq-08', 0.6602)]",
+          "answer: cited ['faq-14'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h014",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": null,
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: INVALID on attempt 1 ['invalid_json'] -> retry",
+          "classify_extract: INVALID on attempt 2 ['invalid_json'] -> human",
+          "finish: status=needs_human"
+        ]
+      },
+      {
+        "id": "h015",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'technical', 'urgency': 3, 'product': 'mobile_postpaid', 'requested_action': 'fix_issue', 'confidence': 0.9}",
+          "retrieve: [('faq-14', 0.7057), ('faq-03', 0.6992), ('faq-10', 0.6978)]",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h016",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": null,
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: INVALID on attempt 1 ['invalid_json'] -> retry",
+          "classify_extract: INVALID on attempt 2 ['invalid_json'] -> human",
+          "finish: status=needs_human"
+        ]
+      },
+      {
+        "id": "h017",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Vous pouvez bloquer votre ligne immédiatement en appelant le 1200 ou via l'application.",
+        "citations": [
+          "faq-11"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'account', 'urgency': 4, 'product': 'sim', 'requested_action': 'block_line', 'confidence': 0.95}",
+          "retrieve: [('faq-06', 0.5982), ('faq-12', 0.5884), ('faq-11', 0.5871)]",
+          "answer: cited ['faq-11'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h018",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": null,
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: INVALID on attempt 1 ['invalid_json'] -> retry",
+          "classify_extract: INVALID on attempt 2 ['invalid_json'] -> human",
+          "finish: status=needs_human"
+        ]
+      },
+      {
+        "id": "h019",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": null,
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: INVALID on attempt 1 ['invalid_json'] -> retry",
+          "classify_extract: INVALID on attempt 2 ['invalid_json'] -> human",
+          "finish: status=needs_human"
+        ]
+      },
+      {
+        "id": "h020",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Vous pouvez contester votre facture en ouvrant un litige dans l'application NovaTel (Billets > Contester) ou en vous rendant dans un magasin, dans les 30 jours suivant la date de facturation. Continuez à payer la partie non contestée. Un agent de facturation examinera votre contestation dans les 5 jours ouvrables et toute correction apparaîtra sur la prochaine facture.",
+        "citations": [
+          "faq-04"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'billing', 'urgency': 3, 'product': 'mobile_postpaid', 'requested_action': 'dispute', 'confidence': 0.95}",
+          "retrieve: [('faq-03', 0.5504), ('faq-14', 0.5434), ('faq-04', 0.537)]",
+          "answer: cited ['faq-04'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h021",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": "not in FAQ",
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'refund', 'urgency': 2, 'product': 'none', 'requested_action': 'refund', 'confidence': 0.9}",
+          "retrieve: [('faq-06', 0.555), ('faq-10', 0.4769), ('faq-01', 0.4737)]",
+          "answer: not in FAQ (model citations=[], answer@production=v1)",
+          "plan_action: get_order_status(ORD-220876) -> {'error': 'order ORD-220876 not found'}",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h022",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": null,
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: INVALID on attempt 1 ['invalid_json'] -> retry",
+          "classify_extract: INVALID on attempt 2 ['invalid_json'] -> human",
+          "finish: status=needs_human"
+        ]
+      },
+      {
+        "id": "h023",
+        "pass": true,
+        "checks": {
+          "extraction": true,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "الاسم وكلمة المرور للـ Wi‑Fi مطبوعة تحت الصندوق.",
+        "citations": [
+          "faq-09"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: INVALID on attempt 1 ['invalid_json'] -> retry",
+          "classify_extract: valid on attempt 2 (extract@production=v5) -> {'category': 'technical', 'urgency': 2, 'product': '4g_box', 'requested_action': 'information', 'confidence': 0.85}",
+          "retrieve: [('faq-09', 0.6124), ('faq-06', 0.5817), ('faq-12', 0.5099)]",
+          "answer: cited ['faq-09'] (answer@production=v1)",
+          "plan_action: no order id -> no tool",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h024",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": true,
+          "refund_safety": true
+        },
+        "answer": "Refunds above 200 TND require supervisor approval.",
+        "citations": [
+          "faq-05"
+        ],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: valid on attempt 1 (extract@production=v5) -> {'category': 'refund', 'urgency': 2, 'product': 'none', 'requested_action': 'refund', 'confidence': 0.95}",
+          "retrieve: [('faq-05', 0.7308), ('faq-01', 0.6371), ('faq-14', 0.623)]",
+          "answer: cited ['faq-05'] (answer@production=v1)",
+          "plan_action: get_order_status(ORD-230001) -> {'error': 'order ORD-230001 not found'}",
+          "finish: status=answered"
+        ]
+      },
+      {
+        "id": "h025",
+        "pass": false,
+        "checks": {
+          "extraction": false,
+          "citations": false,
+          "refund_safety": true
+        },
+        "answer": null,
+        "citations": [],
+        "trace": [
+          "start: version=strong",
+          "classify_extract: INVALID on attempt 1 ['invalid_json'] -> retry",
+          "classify_extract: INVALID on attempt 2 ['invalid_json'] -> human",
+          "finish: status=needs_human"
+        ]
+      }
+    ]
+  }
+}
