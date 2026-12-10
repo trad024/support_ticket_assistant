@@ -6,7 +6,6 @@ import httpx
 from langgraph.types import Command
 
 from src.agent import graph as agent
-from src.agent.rag import search
 
 
 class ThreadNotFound(KeyError):
@@ -32,9 +31,11 @@ class AgentService:
         return {"valid": out["ticket"] is not None, "ticket": out["ticket"], "errors": out["extract_errors"]}
 
     async def ask(self, question: str) -> dict:
-        state = {**agent.new_state(question, "strong"), "passages": await search(self.client, question, k=3)}
-        out = await agent.answer(state, self._cfg())
-        return {"answer": out["answer"], "citations": out["citations"], "passages": state["passages"]}
+        state = agent.new_state(question, "strong")
+        retrieved = await agent.retrieve(state, self._cfg())       # same node as /tickets: suspicious passages dropped
+        out = await agent.answer({**state, **retrieved}, self._cfg())
+        return {"answer": out["answer"], "citations": out["citations"], "passages": retrieved["passages"],
+                "trace": retrieved["trace"] + out["trace"]}
 
     async def process_ticket(self, message: str, version: str, customer_id: str) -> dict:
         thread_id = str(uuid.uuid4())

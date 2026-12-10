@@ -32,6 +32,7 @@ class AskResponse(BaseModel):
     answer: str
     citations: list[str]
     passages: list[Passage]
+    trace: list[str] = Field(default_factory=list, description="retrieve and answer steps, incl. dropped passages")
 
 
 class TicketRequest(BaseModel):
