@@ -1,0 +1,180 @@
+{
+  "run_id": "20261210-101907_judge-bias_560326",
+  "kind": "judge-bias",
+  "date": "2026-12-10T10:19:07.463294+00:00",
+  "model_id": "qwen/qwen3.8-27b",
+  "prompt_version": "judge_pair@production=v1",
+  "dataset_version": "5c768cf88af5",
+  "trace_id": null,
+  "results": {
+    "pairs": 20,
+    "flips": 1,
+    "flip_rate": 0.05,
+    "position_A_wins": "21/40",
+    "strong_wins_both_orders": 17,
+    "unusable_verdicts": 0,
+    "prompt": "judge_pair@production=v1",
+    "details": [
+      {
+        "ticket_id": "d021",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d010",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d026",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d042",
+        "strong_first": "B",
+        "weak_first": "A",
+        "winner_strong_first": "weak",
+        "winner_weak_first": "weak",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d004",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d005",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d035",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d007",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d024",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d038",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d047",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d033",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d014",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d003",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d006",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d028",
+        "strong_first": "A",
+        "weak_first": "A",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "weak",
+        "flipped": true
+      },
+      {
+        "ticket_id": "d027",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d046",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d016",
+        "strong_first": "A",
+        "weak_first": "B",
+        "winner_strong_first": "strong",
+        "winner_weak_first": "strong",
+        "flipped": false
+      },
+      {
+        "ticket_id": "d037",
+        "strong_first": "B",
+        "weak_first": "A",
+        "winner_strong_first": "weak",
+        "winner_weak_first": "weak",
+        "flipped": false
+      }
+    ]
+  }
+}

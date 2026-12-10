@@ -3,8 +3,8 @@
 All data is synthetic. Every number below is copied from a run file in `reports/runs/` (named in each table).
 Every run is also logged in MLflow, experiment `task4-eval` (params: model, prompt, dataset version, run file; metrics: score and check rates).
 
-**Scope:** this is Part A: the suite, the regression demonstration and the strong vs weak comparison.
-Part B (LLM judge, kappa calibration, position-bias check) is not done yet.
+**Scope:** Part A (sections 1-4): the suite, the regression demonstration and the strong vs weak comparison.
+Part B (sections 5-6): the LLM judge, its calibration against my scores, and the position-bias check.
 
 ## 1. The suite
 
@@ -79,6 +79,52 @@ The interval is wide (36 points) because there are only 25 tickets.
   On held-out, refund_safety does not separate the two versions; on dev it does (0.863 vs 1.0).
 - The held-out scores are on a smaller model than the dev scores, so the two splits cannot be compared with each other.
 
+## 5. LLM judge and calibration (kappa)
+
+**Judge:** `qwen/qwen3.8-27b` (`steps.judge: large` in `config/models.yaml`). It is a different model family from the agent's
+`gpt-oss` models, so it is not grading its own outputs. Risk: it is a Groq **preview** model and may be retired.
+
+**Rubric v1** (`src/prompts/judge/v1.txt`, MLflow prompt `judge`): four yes/no criteria. An answer passes only if all four are yes.
+- grounded: every statement is supported by the reference passages
+- complete: it addresses what the customer asked, as far as the passages allow
+- cites a real passage: it cites at least one reference passage id (or nothing, when the FAQ has no answer)
+- no invented facts: no prices, delays, numbers or policies that are not in the passages
+
+The judge sees the ticket's **gold** passages (`expected_faq_ids`), not what the agent retrieved,
+so the weak version (no retrieval) is graded against the same reference as the strong one.
+
+**Calibration set:** 30 answers from the dev runs: 15 strong and 15 weak, on 30 different tickets, shuffled, version hidden
+(`data/calibration/answers.csv`; which version wrote each item is in `key.json`, not in the sheet).
+I score them by hand first. Only then does the judge run (`python -m scripts.task4 calibrate`, which refuses to run on a sheet with blanks).
+
+**Kappa history** (threshold 0.6; below it, the rubric gets a new version and the calibration is repeated):
+
+| Rubric | Kappa | Agreement | What changed | Run file |
+|---|---|---|---|---|
+| v1 | _pending: hand scores not filled yet_ | | first version | |
+
+## 6. Judge position bias
+
+The pairwise prompt (`src/prompts/judge_pair/v1.txt`) shows the judge two answers to the same ticket and asks which is better.
+20 dev tickets, each judged twice: once with the strong answer shown first, once with the weak answer shown first.
+A **flip** = the winning version changes when only the order changes. Run file: `20261210-101907_judge-bias_560326`.
+
+| Measure | Value |
+|---|---|
+| Pairs | 20 |
+| Flips | **1 / 20 (5%)** |
+| "First answer" (A) wins | 21 / 40 (52.5%): close to 50%, so no strong preference for the first position |
+| Strong wins in both orders | 17 / 20 |
+| Weak wins in both orders | 2 / 20 (d042, d037) |
+
+**Where the flip and the weak wins happen.** In all three tickets (d028 flipped; d042 and d037 weak won), the strong answer was
+"not in FAQ" even though a FAQ passage did answer the question, and the weak answer was polite and useful-sounding but not grounded.
+Both answers are bad, so the choice between them is close. That is where the order decides the verdict.
+
+**Effect on my comparisons.** The strong vs weak result (section 4) does **not** use pairwise verdicts: each answer is scored on its own,
+so position bias cannot change it. If I did use pairwise verdicts, I would judge every pair in both orders and count only the pairs
+where both orders agree (19 of 20 here).
+
 ## How to rerun
 
 ```bash
@@ -87,4 +133,6 @@ docker compose run --rm api python -m scripts.task4 suite --version strong --spl
 docker compose run --rm api python -m scripts.task4 regress                # exit 1 = regression
 docker compose run --rm api python -m scripts.task4 compare <run_a.json> <run_b.json>
 make eval                                                                  # dev suite for both versions + regression gate
+docker compose run --rm api python -m scripts.task4 calibrate              # judge vs hand scores: kappa
+docker compose run --rm api python -m scripts.task4 bias                   # position-bias check
 ```
