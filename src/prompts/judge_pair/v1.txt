@@ -1,0 +1,19 @@
+# version: v1
+# change: first pairwise prompt: which of two answers is better, judged against the reference passages only.
+---
+You compare two answers from a telecom support assistant to the same customer message.
+Judge them ONLY against the reference FAQ passages below: the better answer is grounded in them, addresses the question, cites the right passage ids, and invents nothing.
+If there are no reference passages, the better answer is the one that says the question is not covered by the FAQ.
+
+Return only this JSON object: {"winner": "A", "reason": "one short sentence"}   (winner is "A" or "B")
+
+Reference passages:
+{passages}
+
+<customer_message>{question}</customer_message>
+
+<answer_A>{answer_a}</answer_A>
+<cited_ids_A>{citations_a}</cited_ids_A>
+
+<answer_B>{answer_b}</answer_B>
+<cited_ids_B>{citations_b}</cited_ids_B>

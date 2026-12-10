@@ -3,6 +3,9 @@
     python -m scripts.task4 suite --version strong --split dev
     python -m scripts.task4 compare <run_a.json> <run_b.json>
     python -m scripts.task4 regress                 # strong on dev vs the baseline in config/eval.yaml; exit 1 on failure
+    python -m scripts.task4 calib-export            # Part B: 30 answers to score by hand in data/calibration/answers.csv
+    python -m scripts.task4 calibrate               # judge the same 30, kappa vs your scores (one run file per rubric version)
+    python -m scripts.task4 bias                    # 20 pairs judged in both orders: flip rate
 """
 import argparse
 import asyncio
@@ -16,6 +19,7 @@ from lmnr import Laminar
 from src.config import ROOT, load_models
 from src.eval.harness import compare, regression, run_suite
 from src.llm import model_for
+from src.prompts import registry
 from src.tracing import init_tracing
 
 
@@ -43,6 +47,23 @@ def cmd_compare(args) -> None:
     print(json.dumps(compare(args.run_a, args.run_b), indent=2))
 
 
+def cmd_calib_export(args) -> None:
+    from src.eval.calibration import export_sheet
+    print(f"-> {export_sheet()}: fill human_pass with 1 (pass) or 0 (fail) for every item, then run `calibrate`")
+
+
+def cmd_calibrate(args) -> None:
+    from src.eval.calibration import calibrate
+    registry.sync_all()
+    print(json.dumps(calibrate(), indent=2))
+
+
+def cmd_bias(args) -> None:
+    from src.eval.calibration import bias_check
+    registry.sync_all()
+    print(json.dumps(bias_check(), indent=2))
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -59,6 +80,8 @@ def main():
     r = sub.add_parser("regress")
     r.add_argument("--provider", default=load_models()["default_provider"])
     r.set_defaults(fn=cmd_regress)
+    for name, fn in (("calib-export", cmd_calib_export), ("calibrate", cmd_calibrate), ("bias", cmd_bias)):
+        sub.add_parser(name).set_defaults(fn=fn)
     args = p.parse_args()
     init_tracing()
     try:

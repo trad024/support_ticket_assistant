@@ -4,3 +4,9 @@
 regression:
   baseline: reports/runs/20261210-093332_eval-strong-dev_975726.json   # strong, dev, first run
   max_new_failures: 2
+
+# Task 4 Part B: the 30 calibration answers and the 20 bias pairs come from these two dev runs.
+calibration:
+  strong_run: reports/runs/20261210-093332_eval-strong-dev_975726.json
+  weak_run: reports/runs/20261210-093745_eval-weak-dev_4e25b9.json
+  sheet: data/calibration/answers.csv      # the human scores; written by `task4 calib-export`, filled by hand
