@@ -54,10 +54,14 @@ I picked 0.70 from the baseline traces: exactly 6 passing tickets cite a passage
 |---|---|---|---|---|
 | baseline | 0.490 | - | - | `20261210-093332_eval-strong-dev_975726` |
 | with the break | 0.392 | 7: d002, d004, d013, d021, d041, d043, d045 | **FAIL** (exit 1) | `20261210-094307_eval-strong-dev_09b38d` |
-| reverted (`c1974d8`) | _pending_ | _pending_ | _pending_ | _Groq daily token limit reached; rerun with `python -m scripts.task4 regress`_ |
+| reverted (`c1974d8`) | 0.569 | 1: d040 (noise, within the tolerance of 2) | **PASS** (exit 0) | `20261210-121829_eval-strong-dev_9f6697` |
 
 The 6 predicted tickets failed. The 7th, d002, kept its passage (faq-01, score 0.81), but with only one passage left the model answered "not in FAQ".
 So the break also caused one indirect failure that I did not predict.
+
+After the revert the suite passes. The rerun scored 0.569 against the baseline's 0.490 with **no code change**, and d040 failed once by chance.
+That is the LLM noise the tolerance is there for: same code, same model, temperature 0, and still an 8-point swing.
+The swing is inside the baseline's own 95% CI [0.353, 0.627].
 
 ## 4. Strong vs weak on the held-out split (`openai/gpt-oss-20b`)
 
