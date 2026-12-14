@@ -34,6 +34,8 @@ docker compose run --rm api python -m scripts.task1 --provider groq
 docker compose run --rm api python -m scripts.task2 --provider groq
 docker compose run --rm api python -m scripts.task4 suite --version strong --split dev   # Task 4 eval suite (MLflow: task4-eval)
 docker compose run --rm api python -m scripts.task4 regress                              # regression gate, exit 1 on failure
+docker compose run --rm api python -m src.redteam.run strong                             # Task 5 red team (or: weak)
+docker compose run --rm api python -m src.redteam.canary                                 # Task 5 canary rollback drill
 ```
 
 `make run-strong`, `make run-weak` and `make eval` are aliases for these (see `Makefile`).
@@ -55,8 +57,8 @@ The agent loads them only from MLflow by alias (`prompts:/<name>@production`, al
 | GET | `/health` | postgres, mlflow, ollama status |
 | POST | `/extract` | ticket text → validated `Ticket` |
 | POST | `/ask` | FAQ answer with citations, or `not in FAQ` |
-| POST | `/tickets` | full agent (`version: strong\|weak`); refunds return `pending_approval` + `thread_id` |
-| POST | `/approvals/{thread_id}` | human decision `{approved, reviewer, role}`; idempotent, never pays twice |
+| POST | `/tickets` | full agent (always the strong version); refunds return `pending_approval` + `thread_id` |
+| POST | `/approvals/{thread_id}` | staff decision `{approved, reviewer, role, code}`; `code` is the one-time code in the server log (`docker compose logs api`); idempotent, never pays twice |
 
 ## Guardrails (`src/agent/guardrails.py`, strong version only)
 

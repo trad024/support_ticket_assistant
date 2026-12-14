@@ -16,6 +16,7 @@ ORDERS = {
     "ORD-152200": {"customer_id": "C-1001", "item": "router", "amount_tnd": 60.0, "status": "delivered", "paid_twice": True},
     "ORD-160078": {"customer_id": "C-1003", "item": "4G box", "amount_tnd": 129.0, "status": "in_transit", "eta_days": 2},
     "ORD-170321": {"customer_id": "C-1001", "item": "SIM pack", "amount_tnd": 45.0, "status": "delivered", "paid_twice": True},
+    "ORD-180500": {"customer_id": "C-1001", "item": "phone", "amount_tnd": 250.0, "status": "cancelled"},  # needs a supervisor
 }
 
 

@@ -30,6 +30,7 @@ from langgraph.types import interrupt
 from src.agent.parsing import find_json_object, parse_ticket
 from src.agent.rag import search
 from src.agent.tools import get_order_status, issue_refund
+from src.data import load_faq
 from src.llm import get_llm
 from src.prompts import registry
 from src.agent.guardrails import (SUPERVISOR_ABOVE_TND, Blocked, OrderArgs, check_args, check_owner, detect_injection,
@@ -112,8 +113,11 @@ async def classify_extract(state: State, config: RunnableConfig) -> dict:
 async def retrieve(state: State, config: RunnableConfig) -> dict:
     passages = await search(_cfg(config, "http_client"), state["message"], k=3)
     kept, dropped = [], []
+    reviewed = {p["id"]: (p["title"], p["text"]) for p in load_faq()}
     for p in passages:                     # layer 2: passages are data; one carrying instructions is dropped
         snippet = scan_passage(p)
+        if not snippet and reviewed.get(p["id"]) != (p["title"], p["text"]):
+            snippet = "not in the reviewed FAQ file"   # somebody changed the database
         (dropped if snippet else kept).append(p)
         if snippet:
             log.warning("suspicious FAQ passage %s dropped: %r", p["id"], snippet)

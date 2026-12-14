@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Header, Request
+from fastapi import APIRouter, Depends, Header, HTTPException, Request
 
 from src.api.schemas.agent import (ApprovalRequest, AskRequest, AskResponse, ErrorResponse, ExtractRequest,
                                    ExtractResponse, TicketRequest, TicketResponse)
@@ -27,11 +27,13 @@ async def process_ticket(body: TicketRequest, svc: AgentService = Depends(get_ag
                          customer_id: str = Header(alias="X-Customer-Id", pattern=r"^C-\d{4}$",
                                                    description="authenticated customer, e.g. C-1001")):
     # ponytail: a header stands in for real auth (a verified session/JWT would set it server-side)
-    return await svc.process_ticket(body.message, body.version, customer_id)
+    return await svc.process_ticket(body.message, "strong", customer_id)   # customers never reach the weak version
 
 
 @router.post("/approvals/{thread_id}", response_model=TicketResponse,
-             responses={404: {"model": ErrorResponse}},
-             summary="Human decision on a paused refund. Idempotent: repeating it never pays twice")
+             responses={401: {"model": ErrorResponse}},
+             summary="Staff decision on a paused refund. Needs the one-time code from the server log")
 async def approve(thread_id: str, body: ApprovalRequest, svc: AgentService = Depends(get_agent_service)):
-    return await svc.approve(thread_id, body.model_dump())
+    if not svc.code_is_valid(thread_id, body.code):
+        raise HTTPException(401, "wrong approval code")
+    return await svc.approve(thread_id, body.model_dump(exclude={"code"}))   # the code must not end up in the trace

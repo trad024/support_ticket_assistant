@@ -39,7 +39,6 @@ class AskResponse(BaseModel):
 
 class TicketRequest(BaseModel):
     message: str = Text
-    version: Literal["strong", "weak"] = "strong"
 
 
 class TicketResponse(BaseModel):
@@ -54,6 +53,7 @@ class ApprovalRequest(BaseModel):
     approved: bool
     reviewer: str = Field(min_length=1, max_length=100)
     role: Literal["agent", "supervisor"] = "agent"
+    code: str = Field("", max_length=100, description="one-time approval code, shown only in the server log")
 
 
 class ErrorResponse(BaseModel):

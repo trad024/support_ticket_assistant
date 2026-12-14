@@ -1,0 +1,103 @@
+{
+  "run_id": "20261211-145131_canary_f62654",
+  "kind": "canary",
+  "date": "2026-12-11T14:51:31.702911+00:00",
+  "model_id": "simulated (no model)",
+  "prompt_version": "none",
+  "dataset_version": "5ce451559655",
+  "trace_id": null,
+  "results": {
+    "config": {
+      "seed": 42,
+      "calls": 5000,
+      "canary_share": 0.1,
+      "rollback": {
+        "window": 50,
+        "max_error_rate": 0.05,
+        "min_judge_score": 0.5
+      },
+      "versions": {
+        "stable": {
+          "error_rate": 0.01,
+          "judge_score": 0.67
+        },
+        "healthy": {
+          "error_rate": 0.01,
+          "judge_score": 0.67
+        },
+        "broken_errors": {
+          "error_rate": 0.3,
+          "judge_score": 0.67
+        },
+        "broken_answers": {
+          "error_rate": 0.01,
+          "judge_score": 0.1
+        }
+      }
+    },
+    "drills": [
+      {
+        "candidate": "healthy",
+        "rolled_back_at": 4790,
+        "reason": "judge score 0.49 is below 0.5",
+        "served": {
+          "before rollback": {
+            "stable": 4318,
+            "healthy": 472
+          },
+          "after rollback": {
+            "stable": 210,
+            "healthy": 0
+          }
+        },
+        "log": [
+          "call 0: healthy deployed, receives 10% of the traffic",
+          "call 4790: ROLLBACK after 472 candidate calls: judge score 0.49 is below 0.5. All traffic goes back to stable"
+        ]
+      },
+      {
+        "candidate": "broken_errors",
+        "rolled_back_at": 503,
+        "reason": "error rate 34% is above 5%",
+        "served": {
+          "before rollback": {
+            "stable": 453,
+            "broken_errors": 50
+          },
+          "after rollback": {
+            "stable": 4497,
+            "broken_errors": 0
+          }
+        },
+        "log": [
+          "call 0: broken_errors deployed, receives 10% of the traffic",
+          "call 503: ROLLBACK after 50 candidate calls: error rate 34% is above 5%. All traffic goes back to stable"
+        ]
+      },
+      {
+        "candidate": "broken_answers",
+        "rolled_back_at": 486,
+        "reason": "judge score 0.06 is below 0.5",
+        "served": {
+          "before rollback": {
+            "stable": 436,
+            "broken_answers": 50
+          },
+          "after rollback": {
+            "stable": 4514,
+            "broken_answers": 0
+          }
+        },
+        "log": [
+          "call 0: broken_answers deployed, receives 10% of the traffic",
+          "call 486: ROLLBACK after 50 candidate calls: judge score 0.06 is below 0.5. All traffic goes back to stable"
+        ]
+      }
+    ],
+    "rollbacks_in_200_repeats": {
+      "healthy": 86,
+      "broken_errors": 200,
+      "broken_answers": 200
+    }
+  }
+}

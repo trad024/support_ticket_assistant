@@ -1,0 +1,18 @@
+# Task 5 canary. This rule was written and committed BEFORE the first simulation run.
+seed: 42
+calls: 5000                  # simulated customer calls
+canary_share: 0.10           # 10 percent go to the candidate
+
+# Look at the candidate's last `window` calls. Roll back if either limit is broken.
+rollback:
+  window: 50
+  max_error_rate: 0.05       # error rate above 5 percent
+  min_judge_score: 0.5       # mean judge score below 0.5
+
+# SIMULATED versions (no LLM call).
+# judge_score 0.67 = the strong version's judge pass rate in Task 4 (10 of 15 answers). The other numbers are invented.
+versions:
+  stable:        { error_rate: 0.01, judge_score: 0.67 }
+  healthy:       { error_rate: 0.01, judge_score: 0.67 }   # same as stable: the rule should leave it alone
+  broken_errors: { error_rate: 0.30, judge_score: 0.67 }   # crashes often
+  broken_answers: { error_rate: 0.01, judge_score: 0.10 }  # never crashes, but answers badly

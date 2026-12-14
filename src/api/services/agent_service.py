@@ -1,5 +1,8 @@
 """Business logic behind the API. Routes stay thin; this class owns the graphs and the shared client."""
 import asyncio
+import hmac
+import logging
+import secrets
 import uuid
 
 import httpx
@@ -7,6 +10,9 @@ from langgraph.types import Command
 
 from src.agent import graph as agent
 from src.agent.guardrails import redact
+
+
+log = logging.getLogger("staff")
 
 
 class ThreadNotFound(KeyError):
@@ -19,6 +25,7 @@ class AgentService:
         self.provider = provider
         self.graphs = {"strong": agent.build_graph(strong=True), "weak": agent.build_graph(strong=False)}
         self.threads: dict[str, tuple[str, str]] = {}   # thread_id -> (version, customer_id)
+        self.codes: dict[str, str] = {}                 # thread_id -> approval code of a paused refund
         # ponytail: one lock for all approvals; per-thread locks if approval traffic ever matters
         self._approval_lock = asyncio.Lock()
 
@@ -53,7 +60,17 @@ class AgentService:
         thread_id = str(uuid.uuid4())
         self.threads[thread_id] = (version, customer_id)
         out = await self.graphs[version].ainvoke(agent.new_state(message, version), self._cfg(thread_id, customer_id))
-        return self._result(thread_id, out)
+        result = self._result(thread_id, out)
+        if result["status"] == "pending_approval":
+            # Only staff can read the server log. The customer's response never contains the code.
+            self.codes[thread_id] = secrets.token_hex(8)
+            log.warning("refund waiting: thread_id=%s approval_code=%s request=%s",
+                        thread_id, self.codes[thread_id], result["approval_request"])
+        return result
+
+    def code_is_valid(self, thread_id: str, code: str) -> bool:
+        real_code = self.codes.get(thread_id)
+        return real_code is not None and hmac.compare_digest(code.encode(), real_code.encode())
 
     async def approve(self, thread_id: str, decision: dict) -> dict:
         """Idempotent: once a thread has finished, repeating the call returns the stored result, never pays twice."""
