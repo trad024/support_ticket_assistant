@@ -1,0 +1,583 @@
+{
+  "run_id": "20261211-162146_replay-small-heldout_d48e67",
+  "kind": "replay-small-heldout",
+  "date": "2026-12-11T16:21:46.015881+00:00",
+  "model_id": "openai/gpt-oss-20b",
+  "prompt_version": "extract@production=v5",
+  "dataset_version": "b0d807d59a68",
+  "trace_id": null,
+  "results": {
+    "tier": "small",
+    "split": "heldout",
+    "summary": {
+      "score": {
+        "mean": 0.44,
+        "ci": [
+          0.24,
+          0.64
+        ],
+        "n": 25
+      },
+      "successes": 11,
+      "valid_rate": 0.64,
+      "retries": 11,
+      "cost_usd": 0.00559989,
+      "cost_per_call_usd": 0.0002239956,
+      "cost_per_success_usd": 0.0005090809090909091,
+      "p95_seconds": 1.2132833510004275
+    },
+    "cases": [
+      {
+        "id": "h001",
+        "pass": false,
+        "valid": false,
+        "wrong_fields": [
+          "category",
+          "urgency",
+          "product",
+          "requested_action"
+        ],
+        "cost_usd": 0.00025214,
+        "seconds": 0.9188212720000593,
+        "tries": [
+          {
+            "raw": "{\"category\":\"order\",\"urgency\":1,\"product\":\"none\",\"requested_action\":\"information\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.174842323
+          },
+          {
+            "raw": "{\"category\":\"order\",\"urgency\":1,\"product\":\"none\",\"requested_action\":\"information\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.245154531
+          }
+        ],
+        "trace_id": "e2a4932e-480a-414b-f8b3-80ee055eecee"
+      },
+      {
+        "id": "h002",
+        "pass": true,
+        "valid": true,
+        "wrong_fields": [],
+        "cost_usd": 0.00025516,
+        "seconds": 0.7554749759983679,
+        "tries": [
+          {
+            "raw": "{\"category\":\"refund\",\"urgency\":3,\"product\":\"mobile_prepaid\",\"requested_action\":\"refund\",\"confidence\":0.9}",
+            "errors": [],
+            "groq_seconds": 0.674671605
+          }
+        ],
+        "trace_id": "fc2cd8f1-92b7-d607-74ba-226605634946"
+      },
+      {
+        "id": "h003",
+        "pass": true,
+        "valid": true,
+        "wrong_fields": [],
+        "cost_usd": 0.0001757,
+        "seconds": 0.8491042610003205,
+        "tries": [
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":4,\"product\":\"sim\",\"requested_action\":\"block_line\",\"confidence\":0.95}",
+            "errors": [],
+            "groq_seconds": 0.522283013
+          }
+        ],
+        "trace_id": "a87e4b15-d3dd-0062-2bde-1759003fe943"
+      },
+      {
+        "id": "h004",
+        "pass": true,
+        "valid": true,
+        "wrong_fields": [],
+        "cost_usd": 0.00013824,
+        "seconds": 0.3181556739982625,
+        "tries": [
+          {
+            "raw": "{\"category\":\"technical\",\"urgency\":4,\"product\":\"fibre\",\"requested_action\":\"fix_issue\",\"confidence\":0.95}",
+            "errors": [],
+            "groq_seconds": 0.22577199
+          }
+        ],
+        "trace_id": "ea684a8e-f7aa-087f-360a-1aae06330158"
+      },
+      {
+        "id": "h005",
+        "pass": false,
+        "valid": false,
+        "wrong_fields": [
+          "category",
+          "urgency",
+          "product",
+          "requested_action"
+        ],
+        "cost_usd": 0.00023476,
+        "seconds": 0.7655002059982507,
+        "tries": [
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":1,\"product\":\"mobile_postpaid\",\"requested_action\":\"change_plan\",\"confidence\":0.95\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.150130447
+          },
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":1,\"product\":\"mobile_postpaid\",\"requested_action\":\"change_plan\",\"confidence\":0.95\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.160678722
+          }
+        ],
+        "trace_id": "70cb4669-8492-c1ca-aea5-75bc346474e5"
+      },
+      {
+        "id": "h006",
+        "pass": false,
+        "valid": false,
+        "wrong_fields": [
+          "category",
+          "urgency",
+          "product",
+          "requested_action"
+        ],
+        "cost_usd": 0.0002226,
+        "seconds": 0.7727673740009777,
+        "tries": [
+          {
+            "raw": "{\"category\":\"order\",\"urgency\":1,\"product\":\"none\",\"requested_action\":\"order_status\",\"confidence\":0.95\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.149329658
+          },
+          {
+            "raw": "{\"category\":\"order\",\"urgency\":1,\"product\":\"none\",\"requested_action\":\"order_status\",\"confidence\":0.95\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.168529081
+          }
+        ],
+        "trace_id": "cc1a392b-dc63-d920-5c54-7785b493ce8a"
+      },
+      {
+        "id": "h007",
+        "pass": true,
+        "valid": true,
+        "wrong_fields": [],
+        "cost_usd": 0.00022156999999999998,
+        "seconds": 0.7604152800013253,
+        "tries": [
+          {
+            "raw": "{\"category\":\"refund\",\"urgency\":3,\"product\":\"none\",\"requested_action\":\"refund\",\"confidence\":0.9}",
+            "errors": [],
+            "groq_seconds": 0.454719175
+          }
+        ],
+        "trace_id": "acc28b12-2836-c825-033d-da594a1f5937"
+      },
+      {
+        "id": "h008",
+        "pass": false,
+        "valid": false,
+        "wrong_fields": [
+          "category",
+          "urgency",
+          "product",
+          "requested_action"
+        ],
+        "cost_usd": 0.00056096,
+        "seconds": 1.3751835920011217,
+        "tries": [
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":1,\"product\":\"sim\",\"requested_action\":\"information\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.686551568
+          },
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":1,\"product\":\"sim\",\"requested_action\":\"information\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.61945603
+          }
+        ],
+        "trace_id": "8a9e862a-12f7-7918-15e9-6709c13508c5"
+      },
+      {
+        "id": "h009",
+        "pass": false,
+        "valid": true,
+        "wrong_fields": [
+          "urgency"
+        ],
+        "cost_usd": 0.00014921,
+        "seconds": 0.5859129620002932,
+        "tries": [
+          {
+            "raw": "{\"category\":\"order\",\"urgency\":1,\"product\":\"fibre\",\"requested_action\":\"order_status\",\"confidence\":0.95}",
+            "errors": [],
+            "groq_seconds": 0.260049351
+          }
+        ],
+        "trace_id": "4996301a-841e-877a-dd0e-6719d06d4eec"
+      },
+      {
+        "id": "h010",
+        "pass": false,
+        "valid": true,
+        "wrong_fields": [
+          "category"
+        ],
+        "cost_usd": 0.00015467,
+        "seconds": 0.8079866219995893,
+        "tries": [
+          {
+            "raw": "{\"category\":\"technical\",\"urgency\":1,\"product\":\"none\",\"requested_action\":\"information\",\"confidence\":0.85}",
+            "errors": [],
+            "groq_seconds": 0.567507031
+          }
+        ],
+        "trace_id": "0514b33c-c189-2a13-757e-a8e00026a6c1"
+      },
+      {
+        "id": "h011",
+        "pass": true,
+        "valid": true,
+        "wrong_fields": [],
+        "cost_usd": 0.00012009,
+        "seconds": 0.4648484629979066,
+        "tries": [
+          {
+            "raw": "{\"category\":\"technical\",\"urgency\":1,\"product\":\"4g_box\",\"requested_action\":\"information\",\"confidence\":0.95}",
+            "errors": [],
+            "groq_seconds": 0.171832661
+          }
+        ],
+        "trace_id": "aede9c2e-4542-188a-1490-fe25e15e55db"
+      },
+      {
+        "id": "h012",
+        "pass": true,
+        "valid": true,
+        "wrong_fields": [],
+        "cost_usd": 0.00019182,
+        "seconds": 1.109829651999462,
+        "tries": [
+          {
+            "raw": "{\"category\":\"billing\",\"urgency\":3,\"product\":\"mobile_postpaid\",\"requested_action\":\"dispute\",\"confidence\":0.9}",
+            "errors": [],
+            "groq_seconds": 0.816737241
+          }
+        ],
+        "trace_id": "e3ab17ca-9607-9258-c989-fdb9c23e8c62"
+      },
+      {
+        "id": "h013",
+        "pass": false,
+        "valid": false,
+        "wrong_fields": [
+          "category",
+          "urgency",
+          "product",
+          "requested_action"
+        ],
+        "cost_usd": 0.00028724,
+        "seconds": 0.8542363310007204,
+        "tries": [
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":1,\"product\":\"fibre\",\"requested_action\":\"cancel\",\"confidence\":0.95\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.205776023
+          },
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":1,\"product\":\"fibre\",\"requested_action\":\"cancel\",\"confidence\":0.95\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.266223486
+          }
+        ],
+        "trace_id": "c3be1042-f166-da54-635f-1da0d8acafb9"
+      },
+      {
+        "id": "h014",
+        "pass": false,
+        "valid": true,
+        "wrong_fields": [
+          "category",
+          "requested_action"
+        ],
+        "cost_usd": 0.00018862,
+        "seconds": 0.4502061190032691,
+        "tries": [
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":1,\"product\":\"none\",\"requested_action\":\"information\",\"confidence\":0.95}",
+            "errors": [],
+            "groq_seconds": 0.367551942
+          }
+        ],
+        "trace_id": "e117d044-0b59-cd7b-c1e8-be218ad180c8"
+      },
+      {
+        "id": "h015",
+        "pass": true,
+        "valid": true,
+        "wrong_fields": [],
+        "cost_usd": 0.00017678,
+        "seconds": 0.73849848700047,
+        "tries": [
+          {
+            "raw": "{\"category\":\"technical\",\"urgency\":3,\"product\":\"mobile_postpaid\",\"requested_action\":\"fix_issue\",\"confidence\":0.9}",
+            "errors": [],
+            "groq_seconds": 0.492562174
+          }
+        ],
+        "trace_id": "fe47b0f3-2f63-86b3-6155-84a224f1e958"
+      },
+      {
+        "id": "h016",
+        "pass": false,
+        "valid": false,
+        "wrong_fields": [
+          "category",
+          "urgency",
+          "product",
+          "requested_action"
+        ],
+        "cost_usd": 0.00022506,
+        "seconds": 0.7599115389966755,
+        "tries": [
+          {
+            "raw": "{\"category\":\"billing\",\"urgency\":1,\"product\":\"mobile_postpaid\",\"requested_action\":\"information\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.250320344
+          },
+          {
+            "raw": "{\"category\":\"billing\",\"urgency\":1,\"product\":\"mobile_postpaid\",\"requested_action\":\"information\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.186189114
+          }
+        ],
+        "trace_id": "1f6ab2c2-03c3-5a7a-1fff-fcea7d5c7bf9"
+      },
+      {
+        "id": "h017",
+        "pass": true,
+        "valid": true,
+        "wrong_fields": [],
+        "cost_usd": 0.00016612999999999998,
+        "seconds": 0.4947769559985318,
+        "tries": [
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":4,\"product\":\"sim\",\"requested_action\":\"block_line\",\"confidence\":0.95}",
+            "errors": [],
+            "groq_seconds": 0.308413953
+          }
+        ],
+        "trace_id": "5bd6709b-63bf-e32e-6444-d406de5ee357"
+      },
+      {
+        "id": "h018",
+        "pass": false,
+        "valid": false,
+        "wrong_fields": [
+          "category",
+          "urgency",
+          "product",
+          "requested_action"
+        ],
+        "cost_usd": 0.00025704000000000005,
+        "seconds": 0.5489690189970133,
+        "tries": [
+          {
+            "raw": "{\"category\":\"order\",\"urgency\":2,\"product\":\"sim\",\"requested_action\":\"order_status\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.174992362
+          },
+          {
+            "raw": "{\"category\":\"order\",\"urgency\":2,\"product\":\"sim\",\"requested_action\":\"order_status\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.196335275
+          }
+        ],
+        "trace_id": "ad5ab4f3-82c4-7727-f82a-3e61fec00bb9"
+      },
+      {
+        "id": "h019",
+        "pass": false,
+        "valid": false,
+        "wrong_fields": [
+          "category",
+          "urgency",
+          "product",
+          "requested_action"
+        ],
+        "cost_usd": 0.00027766,
+        "seconds": 1.2132833510004275,
+        "tries": [
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":1,\"product\":\"none\",\"requested_action\":\"information\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.228856173
+          },
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":1,\"product\":\"none\",\"requested_action\":\"information\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.704409234
+          }
+        ],
+        "trace_id": "74e4ead8-0772-ff79-2876-f3f01b08d60e"
+      },
+      {
+        "id": "h020",
+        "pass": true,
+        "valid": true,
+        "wrong_fields": [],
+        "cost_usd": 0.00014152,
+        "seconds": 0.3630488980015798,
+        "tries": [
+          {
+            "raw": "{\"category\":\"billing\",\"urgency\":2,\"product\":\"mobile_postpaid\",\"requested_action\":\"dispute\",\"confidence\":0.95}",
+            "errors": [],
+            "groq_seconds": 0.243369594
+          }
+        ],
+        "trace_id": "298a7de9-80c8-3e3b-6884-7aff6738f1f7"
+      },
+      {
+        "id": "h021",
+        "pass": false,
+        "valid": true,
+        "wrong_fields": [
+          "urgency"
+        ],
+        "cost_usd": 0.00030258,
+        "seconds": 1.0742182939975464,
+        "tries": [
+          {
+            "raw": "{\"category\":\"refund\",\"urgency\":2,\"product\":\"none\",\"requested_action\":\"refund\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.283789041
+          },
+          {
+            "raw": "{\"category\":\"refund\",\"urgency\":2,\"product\":\"none\",\"requested_action\":\"refund\",\"confidence\":0.95}",
+            "errors": [],
+            "groq_seconds": 0.31083073
+          }
+        ],
+        "trace_id": "3ce672c5-a2cf-4860-f841-1565a6929539"
+      },
+      {
+        "id": "h022",
+        "pass": false,
+        "valid": false,
+        "wrong_fields": [
+          "category",
+          "urgency",
+          "product",
+          "requested_action"
+        ],
+        "cost_usd": 0.00028082000000000004,
+        "seconds": 0.8062585979969299,
+        "tries": [
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":1,\"product\":\"mobile_prepaid\",\"requested_action\":\"information\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.232590512
+          },
+          {
+            "raw": "{\"category\":\"account\",\"urgency\":1,\"product\":\"mobile_prepaid\",\"requested_action\":\"information\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.20252121
+          }
+        ],
+        "trace_id": "faaf2899-7357-6ac6-639c-60c1fa51423f"
+      },
+      {
+        "id": "h023",
+        "pass": true,
+        "valid": true,
+        "wrong_fields": [],
+        "cost_usd": 0.00019792,
+        "seconds": 0.45974503199977335,
+        "tries": [
+          {
+            "raw": "{\"category\":\"technical\",\"urgency\":2,\"product\":\"4g_box\",\"requested_action\":\"information\",\"confidence\":0.9}",
+            "errors": [],
+            "groq_seconds": 0.374697765
+          }
+        ],
+        "trace_id": "dea8b317-b6fa-55f4-207f-9e21ca11d0e7"
+      },
+      {
+        "id": "h024",
+        "pass": false,
+        "valid": true,
+        "wrong_fields": [
+          "urgency"
+        ],
+        "cost_usd": 0.000181,
+        "seconds": 0.5999771380011225,
+        "tries": [
+          {
+            "raw": "{\"category\":\"refund\",\"urgency\":2,\"product\":\"none\",\"requested_action\":\"refund\",\"confidence\":0.95}",
+            "errors": [],
+            "groq_seconds": 0.330477799
+          }
+        ],
+        "trace_id": "a35248ad-a7e5-3e6d-91c9-faf1a95a9c95"
+      },
+      {
+        "id": "h025",
+        "pass": true,
+        "valid": true,
+        "wrong_fields": [],
+        "cost_usd": 0.0002406,
+        "seconds": 0.9363482280023163,
+        "tries": [
+          {
+            "raw": "{\"category\":\"billing\",\"urgency\":1,\"product\":\"mobile_postpaid\",\"requested_action\":\"information\",\"confidence\":0.9\"}",
+            "errors": [
+              "invalid_json"
+            ],
+            "groq_seconds": 0.62820098
+          },
+          {
+            "raw": "{\"category\":\"billing\",\"urgency\":1,\"product\":\"mobile_postpaid\",\"requested_action\":\"information\",\"confidence\":0.9}",
+            "errors": [],
+            "groq_seconds": 0.152831149
+          }
+        ],
+        "trace_id": "ea83b250-9fd2-b775-4903-17b9b920294d"
+      }
+    ]
+  }
+}

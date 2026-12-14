@@ -36,6 +36,8 @@ docker compose run --rm api python -m scripts.task4 suite --version strong --spl
 docker compose run --rm api python -m scripts.task4 regress                              # regression gate, exit 1 on failure
 docker compose run --rm api python -m src.redteam.run strong                             # Task 5 red team (or: weak)
 docker compose run --rm api python -m src.redteam.canary                                 # Task 5 canary rollback drill
+docker compose run --rm api python -m src.eval.replay                                     # Task 6: extraction on two models
+docker compose run --rm api python -m src.watch.watch <old.json> <new.json>              # Task 6: currency watcher
 ```
 
 `make run-strong`, `make run-weak` and `make eval` are aliases for these (see `Makefile`).

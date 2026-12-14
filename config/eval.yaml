@@ -10,3 +10,11 @@ calibration:
   strong_run: reports/runs/20261210-093332_eval-strong-dev_975726.json
   weak_run: reports/runs/20261210-093745_eval-weak-dev_4e25b9.json
   sheet: data/calibration/answers.csv      # the human scores; written by `task4 calib-export`, filled by hand
+
+# Task 6 tier choice, written BEFORE the replay was run.
+# The cheaper model replaces the current one only if its score is at most 5 points lower on the held-out tickets.
+tier_choice:
+  split: heldout
+  current_tier: medium       # openai/gpt-oss-120b
+  cheaper_tier: small        # openai/gpt-oss-20b
+  max_quality_drop: 0.05

@@ -7,7 +7,7 @@ providers:
   groq:
     openai_base_url: https://api.groq.com/openai/v1     # OpenAI-compatible endpoint, used by the OpenAI SDK guardrail
     price_source: https://console.groq.com/docs/models
-    price_checked: "2026-12-09"
+    price_checked: "2026-12-11"
     # Only models this API key can use (GET /openai/v1/models). llama-3.1-8b-instant is enterprise-only: 404 for us.
     tiers:
       small:  { model_id: openai/gpt-oss-20b,  usd_per_1m_in: 0.17, usd_per_1m_out: 0.36 }

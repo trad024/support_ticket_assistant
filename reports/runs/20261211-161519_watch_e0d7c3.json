@@ -1,0 +1,17 @@
+{
+  "run_id": "20261211-161519_watch_e0d7c3",
+  "kind": "watch",
+  "date": "2026-12-11T16:15:19.872679+00:00",
+  "model_id": "none",
+  "prompt_version": "none",
+  "dataset_version": "909bd547f2d4",
+  "trace_id": null,
+  "results": {
+    "old_snapshot": "groq-2026-12-09.json",
+    "old_date": "2026-12-09",
+    "new_snapshot": "groq-2026-12-11.json",
+    "new_date": "2026-12-11",
+    "source": "https://console.groq.com/docs/models",
+    "changes": []
+  }
+}

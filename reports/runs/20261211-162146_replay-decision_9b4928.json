@@ -1,0 +1,46 @@
+{
+  "run_id": "20261211-162146_replay-decision_9b4928",
+  "kind": "replay-decision",
+  "date": "2026-12-11T16:21:46.054719+00:00",
+  "model_id": "none",
+  "prompt_version": "extract@production=v5",
+  "dataset_version": "none",
+  "trace_id": null,
+  "results": {
+    "rule": {
+      "split": "heldout",
+      "current_tier": "medium",
+      "cheaper_tier": "small",
+      "max_quality_drop": 0.05
+    },
+    "comparison": {
+      "a": "20261211-161840_replay-medium-heldout_c6ff3e",
+      "a_score": {
+        "mean": 0.68,
+        "ci": [
+          0.48,
+          0.84
+        ],
+        "n": 25
+      },
+      "b": "20261211-162146_replay-small-heldout_d48e67",
+      "b_score": {
+        "mean": 0.44,
+        "ci": [
+          0.24,
+          0.64
+        ],
+        "n": 25
+      },
+      "diff": -0.24,
+      "ci": [
+        -0.48,
+        0.0
+      ],
+      "n": 25,
+      "level": 0.95,
+      "real": false
+    },
+    "cheaper_accepted": false
+  }
+}

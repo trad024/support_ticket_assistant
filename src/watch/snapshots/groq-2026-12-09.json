@@ -1,0 +1,10 @@
+{
+  "note": "Prices recorded by hand in config/models.yaml on this date.",
+  "date": "2026-12-09",
+  "source": "https://console.groq.com/docs/models",
+  "models": {
+    "openai/gpt-oss-20b": { "usd_per_1m_in": 0.17, "usd_per_1m_out": 0.36 },
+    "openai/gpt-oss-120b": { "usd_per_1m_in": 0.33, "usd_per_1m_out": 0.71 },
+    "qwen/qwen3.8-27b": { "usd_per_1m_in": 0.80, "usd_per_1m_out": 4.00 }
+  }
+}
