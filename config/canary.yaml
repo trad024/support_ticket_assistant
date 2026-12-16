@@ -16,3 +16,17 @@ versions:
   healthy:       { error_rate: 0.01, judge_score: 0.67 }   # same as stable: the rule should leave it alone
   broken_errors: { error_rate: 0.30, judge_score: 0.67 }   # crashes often
   broken_answers: { error_rate: 0.01, judge_score: 0.10 }  # never crashes, but answers badly
+
+# LIVE canary (python -m src.redteam.canary_live <candidate>): real tickets, real agent, real judge, traced in Laminar.
+# Written BEFORE the first live run. Groq free tier, so only 5 tickets per drill: the window shrinks from 50 to 2.
+# The limits are the same as above. Error = the agent crashed or gave the ticket to a human.
+live:
+  seed: 42
+  tickets: 5                 # the first 5 dev tickets
+  canary_share: 0.5
+  rollback: { window: 2, max_error_rate: 0.05, min_judge_score: 0.5 }
+  # candidate -> model tier for the extraction and answer steps (null = same as stable)
+  versions:
+    healthy: null            # same as stable: the rule should leave it alone
+    small_model: small       # gpt-oss-20b: broke the JSON on most tickets in Task 6
+    broken_config: missing   # a release with a typo in its config: every call crashes
