@@ -44,6 +44,7 @@ def ask_human(request: dict, args) -> dict:
 async def run_one(graph, version: str, message: str, provider: str, client, args) -> dict:
     cfg = {"configurable": {"thread_id": str(uuid.uuid4()), "http_client": client, "provider": provider,
                             "customer_id": args.customer}}
+    Laminar.set_trace_session_id(cfg["configurable"]["thread_id"])
     out = await graph.ainvoke(new_state(message, version), cfg)
     if request := pending_interrupt(out):
         out = await graph.ainvoke(Command(resume=ask_human(request, args)), cfg)

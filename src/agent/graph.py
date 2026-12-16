@@ -309,4 +309,5 @@ def trace_text(state: State) -> str:
 
 
 def dumps(obj) -> str:
+    
     return json.dumps(obj, ensure_ascii=False, indent=2, default=str)

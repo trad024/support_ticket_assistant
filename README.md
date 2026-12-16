@@ -8,6 +8,13 @@ It answers FAQ questions (RAG over pgvector), extracts ticket fields into a stri
 
 FastAPI · LangGraph · Groq + Ollama · PostgreSQL/pgvector · MLflow (prompt registry + runs) · Laminar (traces) · Docker Compose
 
+## Agent graph (strong version)
+
+![Agent graph](reports/graph_strong.png)
+
+Solid arrow = fixed edge, dotted arrow = conditional edge. `approval_gate` pauses with `interrupt()` until staff decide.
+Regenerate the Mermaid source with `docker compose run --rm --no-deps api python -m scripts.draw_graph` (writes `reports/graph.md`).
+
 ## Run from a clean clone
 
 Prerequisites: Docker Desktop, and Laminar running locally (its own compose, network `lmnr_default`).

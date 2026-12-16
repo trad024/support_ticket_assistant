@@ -7,6 +7,7 @@ import uuid
 
 import httpx
 from langgraph.types import Command
+from lmnr import Laminar
 
 from src.agent import graph as agent
 from src.agent.guardrails import redact
@@ -58,6 +59,7 @@ class AgentService:
 
     async def process_ticket(self, message: str, version: str, customer_id: str) -> dict:
         thread_id = str(uuid.uuid4())
+        Laminar.set_trace_session_id(thread_id)   # the ticket and its approval share one Laminar session
         self.threads[thread_id] = (version, customer_id)
         out = await self.graphs[version].ainvoke(agent.new_state(message, version), self._cfg(thread_id, customer_id))
         result = self._result(thread_id, out)
@@ -76,6 +78,7 @@ class AgentService:
         """Idempotent: once a thread has finished, repeating the call returns the stored result, never pays twice."""
         if thread_id not in self.threads:
             raise ThreadNotFound(thread_id)
+        Laminar.set_trace_session_id(thread_id)
         version, customer_id = self.threads[thread_id]
         graph, cfg = self.graphs[version], self._cfg(thread_id, customer_id)
         async with self._approval_lock:

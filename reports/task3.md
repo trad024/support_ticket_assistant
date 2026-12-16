@@ -12,12 +12,34 @@ docker compose run --rm api python -m scripts.run_agent weak      # = "make run-
 
 ## The graph
 
+Strong version, generated from the code with `build_graph().get_graph().draw_mermaid()`.
+Solid arrows always run; dotted arrows are choices made by the `after_*` routing functions.
+
+```mermaid
+graph TD;
+	__start__([start]):::first
+	__end__([end]):::last
+	__start__ --> input_guard;
+	input_guard -.-> classify_extract;
+	input_guard -.-> finish;
+	classify_extract -.-> classify_extract;
+	classify_extract -.-> retrieve;
+	classify_extract -.-> finish;
+	retrieve --> answer;
+	answer --> plan_action;
+	plan_action -.-> approval_gate;
+	plan_action -.-> finish;
+	approval_gate --> finish;
+	finish --> __end__;
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
 ```
-strong:  START -> classify_extract --valid--> retrieve -> answer -> plan_action --refund--> approval_gate -> finish -> END
-                    |  ^ invalid (retry once)                            |
-                    +--+ invalid twice -> finish (needs_human)           +--no refund--> finish
-weak:    START -> classify_extract -> answer -> plan_action -> finish -> END
-```
+
+- `input_guard` -> `finish` when the message is invalid (blocked)
+- `classify_extract` -> itself: one retry on invalid output; invalid twice -> `finish` (needs_human)
+- `plan_action` -> `approval_gate` only when there is a refund request
+
+Weak version: `START -> classify_extract -> answer -> plan_action -> finish -> END`
 
 The weak graph is built by the **same** `build_graph(strong=False)`, with components removed:
 
